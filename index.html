@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tư tưởng Hồ Chí Minh về đạo đức</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Gradient dùng chung cho cánh sen tiền cảnh -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="petalG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6D77E"/><stop offset=".55" stop-color="#E0A93C"/><stop offset="1" stop-color="#B9772A"/>
+    </linearGradient>
+    <symbol id="petal" viewBox="0 0 100 160"><path d="M50 0C86 38 98 112 50 160 2 112 14 38 50 0Z" fill="url(#petalG)"/><path d="M50 12V150" stroke="#B9772A" stroke-width="1.5" opacity=".5"/></symbol>
+    <symbol id="lotus" viewBox="0 0 200 140"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M100 18C122 46 124 92 100 124 76 92 78 46 100 18Z"/><path d="M100 124C70 112 50 84 52 50 74 60 92 86 100 124Z"/><path d="M100 124C130 112 150 84 148 50 126 60 108 86 100 124Z"/><path d="M100 124C66 124 32 108 18 80 48 78 80 96 100 124Z"/><path d="M100 124C134 124 168 108 182 80 152 78 120 96 100 124Z"/><path d="M40 132H160"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- Khung triển lãm cố định -->
+<aside class="rail rail--l" aria-hidden="true">
+  <span class="rail__badge"><svg><use href="#lotus"/></svg></span>
+  <span class="vtext">Tư tưởng Hồ Chí Minh về đạo đức</span>
+  <span class="vtext vtext--sm">Chủ đề 8</span>
+</aside>
+<aside class="rail rail--r">
+  <button class="rail__btn" id="menuBtn" aria-label="Mở mục lục các khung"><span></span><span></span><span></span></button>
+  <span class="vtext" id="chapterName">Mở đầu</span>
+  <div class="rail__nav">
+    <button class="rail__arrow" id="prevBtn" aria-label="Khung trước">&#8593;</button>
+    <span class="rail__progress" id="progress"></span>
+    <span class="rail__count" id="counter">01<br>15</span>
+    <button class="rail__arrow" id="nextBtn" aria-label="Khung sau">&#8595;</button>
+  </div>
+</aside>
+
+<main class="deck" id="deck">
+
+<!-- 01 CỔNG MỞ HÀNH TRÌNH -->
+<section class="slide s-door" id="s1" data-chapter="Mở đầu" aria-label="Cổng mở hành trình">
+  <div class="bg door__bg" style="--img:url(assets/img/f15-ket.jpg);--fb:radial-gradient(ellipse at 50% 55%,#FFF4D8 0%,#F5DDA2 28%,#D8A94E 58%,#6B4320 100%)"></div>
+  <div class="dust" data-n="36"></div>
+  <div class="inner door__hero">
+    <div class="door__text">
+      <p class="door__label">Môn học Tư tưởng Hồ Chí Minh&ensp;|&ensp;Chủ đề 8</p>
+      <h1 class="door__title">Tư tưởng Hồ Chí Minh<br>về đạo đức <span class="seal">ĐỨC</span></h1>
+      <p class="door__sub">Các chuẩn mực, nguyên tắc xây dựng và sự vận dụng trong thời đại hiện nay</p>
+    </div>
+  </div>
+  <div class="cloud cloud--dl" data-c="0"></div>
+  <div class="cloud cloud--dr" data-c="1"></div>
+  <div class="door__rays"></div>
+  <div class="door door--l"><span class="door__ring"></span></div>
+  <div class="door door--r"><span class="door__ring"></span></div>
+  <div class="door__light"></div>
+  <div class="inner door__front">
+    <p class="door__plate">Môn học Tư tưởng Hồ Chí Minh&ensp;|&ensp;Chủ đề 8</p>
+    <button class="door__open" id="openDoor"><span class="door__cta"><span class="door__pulse"></span>Cuộn hoặc nhấn để mở cửa</span></button>
+  </div>
+  <div class="cloud cloud--wall" data-c="2"></div>
+</section>
+
+<!-- 02 MỤC LỤC -->
+<section class="slide light s-toc" id="s2" data-chapter="Mục lục" aria-label="Mục lục">
+  <div class="panorama" data-depth="6">
+    <svg class="panorama__fb" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#6B4A2E" opacity=".28"><circle cx="420" cy="170" r="90"/><circle cx="500" cy="140" r="70"/><circle cx="1150" cy="160" r="95"/><circle cx="1080" cy="190" r="70"/><path d="M590 160 680 92H920L1010 160Z"/><rect x="640" y="160" width="320" height="56"/><path d="M660 216v60M720 216v60M800 216v60M880 216v60M940 216v60" stroke="#6B4A2E" stroke-width="8"/><rect x="0" y="274" width="1600" height="30"/></g></svg>
+    <div class="panorama__img" style="--img:url(assets/img/f02-panorama.jpg)"></div>
+  </div>
+  <div class="cloud cloud--drift" data-c="2"></div>
+  <div class="inner">
+    <p class="kicker rv" style="--d:0">Tư tưởng Hồ Chí Minh về đạo đức</p>
+    <h2 class="title title--xl rv" style="--d:1">Mục lục</h2>
+    <ol class="toc">
+      <li class="rv" style="--d:2"><button data-go="3"><b>01</b><span>Cơ sở hình thành &amp; vai trò của đạo đức</span></button></li>
+      <li class="rv" style="--d:3"><button data-go="6"><b>02</b><span>Bốn chuẩn mực đạo đức cách mạng</span></button></li>
+      <li class="rv" style="--d:4"><button data-go="11"><b>03</b><span>Ba nguyên tắc xây dựng đạo đức mới</span></button></li>
+      <li class="rv" style="--d:5"><button data-go="13"><b>04</b><span>Vận dụng xây dựng đạo đức con người Việt Nam hiện nay</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 03 CHƯƠNG 01 -->
+<section class="slide dark s-chapter" id="s3" data-chapter="01 Cơ sở & vai trò" aria-label="Chương 01">
+  <div class="bg kb" data-depth="8" style="--img:url(assets/img/f03-chuong1.jpg);--fb:radial-gradient(ellipse at 50% 62%,#9A6A35 0%,#4A2E17 50%,#1A0F08 100%)"></div>
+  <div class="shade"></div>
+  <div class="inner chapter">
+    <span class="chapter__num rv zoom" style="--d:0">01</span>
+    <h2 class="chapter__title rv" style="--d:2">Cơ sở hình thành &amp; vai trò<br>của đạo đức <span class="seal">GỐC</span></h2>
+    <span class="chapter__rule"></span>
+    <p class="chapter__lead rv" style="--d:4">Đạo đức không tự nhiên sinh ra, mà kết tinh từ truyền thống dân tộc, tinh hoa nhân loại và thực tiễn cách mạng.</p>
+  </div>
+  <div class="cloud cloud--ca" data-c="0"></div>
+  <div class="cloud cloud--cb" data-c="1"></div>
+  <svg class="petal petal--a" data-depth="40"><use href="#petal"/></svg>
+  <svg class="petal petal--b" data-depth="60"><use href="#petal"/></svg>
+</section>
+
+<!-- 04 NGUỒN GỐC HÌNH THÀNH -->
+<section class="slide light" id="s4" data-chapter="01 Cơ sở & vai trò" aria-label="Nguồn gốc hình thành">
+  <div class="inner">
+    <p class="kicker rv">Cơ sở hình thành tư tưởng đạo đức</p>
+    <h2 class="title rv" style="--d:1">Nguồn gốc hình thành</h2>
+    <div class="origins">
+      <article class="pcard rv drop" style="--d:2"><span class="seal seal--top">DÂN<br>TỘC</span><h3>Truyền thống Việt Nam</h3><p>Kế thừa chủ nghĩa yêu nước, nhân ái, đoàn kết, cần cù, thương người.</p></article>
+      <article class="pcard rv drop" style="--d:3"><span class="seal seal--top">NHÂN<br>LOẠI</span><h3>Tinh hoa phương Đông</h3><p>Chọn lọc nhân, nghĩa, trí, dũng, liêm (Nho giáo); từ bi, vị tha (Phật giáo); ít lòng tham, hòa hợp tự nhiên (Lão giáo).</p></article>
+      <article class="pcard rv drop" style="--d:4"><span class="seal seal--top">MÁC –<br>LÊNIN</span><h3>Chủ nghĩa Mác – Lênin</h3><p>Thế giới quan khoa học, lập trường giai cấp công nhân, đặt vào nội dung mới của đạo đức cách mạng.</p></article>
+    </div>
+    <figure class="relic rv zoom" style="--d:3">
+      <div class="relic__glow"></div>
+      <svg class="relic__fb"><use href="#lotus"/></svg>
+      <div class="relic__img" style="--img:url(assets/img/f04-sach.png)"></div>
+      <figcaption class="pill">Sửa đổi lối làm việc (1947)</figcaption>
+    </figure>
+    <p class="bar rv" style="--d:6">Hồ Chí Minh cải biến khái niệm đạo đức truyền thống thành hệ giá trị cách mạng mới.</p>
+    <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình Tư tưởng Hồ Chí Minh, Chương 2, tr. 38–42, 44–45; Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 05 ĐẠO ĐỨC LÀ GỐC -->
+<section class="slide light" id="s5" data-chapter="01 Cơ sở & vai trò" aria-label="Đạo đức là gốc">
+  <div class="inner">
+    <div class="tall rv unroll" style="--img:url(assets/img/f05-sen.jpg)"><i class="ph"></i></div>
+    <h2 class="title s5-title rv" style="--d:0">Đạo đức là gốc<br>của người cách mạng</h2>
+    <blockquote class="quote rv" style="--d:2">
+      <span class="seal seal--round">ĐỨC</span>
+      <div><p>“Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố.”</p><cite>Hồ Chí Minh</cite></div>
+    </blockquote>
+    <div class="duo">
+      <article class="dcard rv" style="--d:3"><h3>Đức là gốc</h3><p>Không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân.</p></article>
+      <article class="dcard rv" style="--d:4"><h3>Đức đi đôi với tài</h3><p>Rèn luyện thế hệ cách mạng vừa <em>“hồng”</em> (đạo đức, lý tưởng) vừa <em>“chuyên”</em> (trình độ, năng lực).</p></article>
+    </div>
+    <p class="bar rv" style="--d:6">Đạo đức là thước đo bản lĩnh và sức hấp dẫn của người cách mạng.</p>
+    <p class="src">Giáo trình TTHCM (2021), tr. 141 (trích Di chúc, Toàn tập, t.15, tr. 611–612); Toàn tập, t.5, tr. 291–292; VKSND TP. Đà Nẵng (2021); Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 06 CHƯƠNG 02 -->
+<section class="slide dark s-chapter" id="s6" data-chapter="02 Chuẩn mực đạo đức" aria-label="Chương 02">
+  <div class="bg kb" data-depth="8" style="--img:url(assets/img/f06-chuong2.jpg);--fb:radial-gradient(ellipse at 70% 30%,#B07A3A 0%,#4C2F18 40%,#140B05 100%)"></div>
+  <div class="shade"></div>
+  <div class="inner chapter">
+    <span class="chapter__num rv zoom">02</span>
+    <h2 class="chapter__title rv" style="--d:2">Bốn chuẩn mực<br>đạo đức cách mạng <span class="seal">CHUẨN</span></h2>
+    <span class="chapter__rule"></span>
+    <p class="chapter__lead rv" style="--d:4">Hệ giá trị cốt lõi định vị quan hệ của con người với Tổ quốc, với Nhân dân, với tự mình và với thế giới.</p>
+  </div>
+  <div class="cloud cloud--ca" data-c="0"></div>
+  <div class="cloud cloud--cb" data-c="1"></div>
+  <svg class="petal petal--a" data-depth="40"><use href="#petal"/></svg>
+  <svg class="petal petal--b" data-depth="60"><use href="#petal"/></svg>
+</section>
+
+<!-- 07 BỐN TRƯỚNG -->
+<section class="slide light" id="s7" data-chapter="02 Chuẩn mực đạo đức" aria-label="Bốn chuẩn mực">
+  <svg class="corner corner--l" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="corner corner--r" aria-hidden="true"><use href="#lotus"/></svg>
+  <div class="inner">
+    <h2 class="title title--c rv">Bốn chuẩn mực đạo đức cơ bản</h2>
+    <div class="banners">
+      <article class="banner rv drop" style="--d:1">
+        <div class="banner__cloth"><span class="medal">I</span><svg class="banner__icon" viewBox="0 0 60 60"><path d="M30 6l6.6 17.6H55L40 34.6l5.7 18L30 41.6 14.3 52.6l5.7-18L5 23.6h18.4z" fill="currentColor"/></svg><h3>Trung với nước,<br>hiếu với dân</h3></div>
+        <p>Phẩm chất bao trùm, quan trọng nhất; đặt lợi ích Tổ quốc và nhân dân lên trên hết.</p>
+      </article>
+      <article class="banner rv drop" style="--d:2">
+        <div class="banner__cloth"><span class="medal">II</span><svg class="banner__icon" viewBox="0 0 60 60"><path d="M30 52S6 38 6 21C6 13 12 8 18.5 8 24 8 28 11.5 30 16c2-4.5 6-8 11.5-8C48 8 54 13 54 21c0 17-24 31-24 31z" fill="currentColor"/></svg><h3>Yêu thương<br>con người</h3></div>
+        <p>Sống có tình nghĩa, nhân ái, khoan dung và tôn trọng phẩm giá con người.</p>
+      </article>
+      <article class="banner banner--key rv drop" style="--d:3">
+        <div class="banner__cloth"><span class="medal">III</span><svg class="banner__icon" viewBox="0 0 200 140"><use href="#lotus"/></svg><h3>Cần, kiệm, liêm, chính,<br>chí công vô tư</h3></div>
+        <p><b>Phẩm chất trung tâm.</b> Thể hiện trực tiếp mối quan hệ “với tự mình” hằng ngày.</p>
+      </article>
+      <article class="banner rv drop" style="--d:4">
+        <div class="banner__cloth"><span class="medal">IV</span><svg class="banner__icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="30" r="23"/><ellipse cx="30" cy="30" rx="10" ry="23"/><path d="M7 30h46M11 18h38M11 42h38"/></svg><h3>Tinh thần quốc tế<br>trong sáng</h3></div>
+        <p>Đoàn kết nhân loại tiến bộ vì hòa bình, độc lập và công lý.</p>
+      </article>
+    </div>
+    <p class="src">Tài liệu Chủ đề 8; đối chiếu Giáo trình TTHCM (2021) và VKSND TP. Đà Nẵng (2021).</p>
+  </div>
+</section>
+
+<!-- 08 TRUNG HIẾU & YÊU THƯƠNG -->
+<section class="slide light" id="s8" data-chapter="02 Chuẩn mực đạo đức" aria-label="Chuẩn mực 1 và 2">
+  <div class="inner">
+    <h2 class="title title--c rv">Vì nước, vì dân &amp; vì con người</h2>
+    <div class="pair">
+      <article class="rv" style="--d:1">
+        <div class="frame" style="--img:url(assets/img/f08-trung-hieu.jpg);--fb:linear-gradient(135deg,#C9A46A,#8A5E33)"><div class="clip"><i class="ph"></i></div><span class="frame__label">Trung với nước, hiếu với dân</span></div>
+        <ul><li>Chuyển hóa chữ <em>Trung – Hiếu</em> cũ thành trung thành với Tổ quốc, phục vụ nhân dân.</li><li><em>“Việc gì có lợi cho dân phải hết sức làm, việc gì có hại cho dân phải hết sức tránh.”</em></li></ul>
+      </article>
+      <article class="rv" style="--d:2">
+        <div class="frame" style="--img:url(assets/img/f08-yeu-thuong.jpg);--fb:linear-gradient(135deg,#D3B27A,#93653A)"><div class="clip"><i class="ph"></i></div><span class="frame__label">Yêu thương con người, sống có tình nghĩa</span></div>
+        <ul><li>Yêu thương rộng lớn, trước hết là người lao động, người bị áp bức.</li><li>Nghiêm khắc với mình, khoan dung với người; nâng đỡ phần tốt <em>“nảy nở như hoa mùa xuân”</em>.</li></ul>
+      </article>
+    </div>
+    <p class="bar rv" style="--d:4">Lòng yêu nước chân chính luôn gắn liền với tình thương nhân dân sâu sắc.</p>
+    <p class="src">Giáo trình TTHCM (2021), tr. 105, 131, 150, 176 (trích Toàn tập, t.4, tr. 21, 51, 280–281).</p>
+  </div>
+</section>
+
+<!-- 09 CẦN KIỆM LIÊM CHÍNH -->
+<section class="slide light" id="s9" data-chapter="02 Chuẩn mực đạo đức" aria-label="Cần, kiệm, liêm, chính, chí công vô tư">
+  <div class="inner">
+    <p class="kicker kicker--c rv">Phẩm chất trung tâm</p>
+    <h2 class="title title--c rv" style="--d:1">Quan hệ “với tự mình”</h2>
+    <svg class="string" viewBox="0 0 1420 60" aria-hidden="true"><path d="M0 18 Q 355 52 710 18 T 1420 18" fill="none" stroke="#8C6A3C" stroke-width="2"/></svg>
+    <div class="scrolls">
+      <article class="scroll rv unroll" style="--d:2"><i>01</i><span class="seal seal--lg">CẦN</span><h3>Cần</h3><p>Lao động siêng năng, có kế hoạch, sáng tạo, đạt năng suất cao.</p></article>
+      <article class="scroll rv unroll" style="--d:3"><i>02</i><span class="seal seal--lg">KIỆM</span><h3>Kiệm</h3><p>Tiết kiệm sức lao động, thời gian, tiền của; chống xa hoa, lãng phí.</p></article>
+      <article class="scroll rv unroll" style="--d:4"><i>03</i><span class="seal seal--lg">LIÊM</span><h3>Liêm</h3><p>Trong sạch, không tham lam tiền tài, địa vị, danh vọng.</p></article>
+      <article class="scroll rv unroll" style="--d:5"><i>04</i><span class="seal seal--lg">CHÍNH</span><h3>Chính</h3><p>Ngay thẳng, đúng đắn; không tự kiêu, không nịnh trên khinh dưới.</p></article>
+      <article class="scroll scroll--key rv unroll" style="--d:6"><i>05</i><span class="seal seal--lg">VÔ<br>TƯ</span><h3>Chí công vô tư</h3><p>Đặt lợi ích cách mạng, nhân dân và Đảng lên trước lợi ích cá nhân.</p></article>
+    </div>
+    <p class="src">Giáo trình TTHCM (2021), tr. 127–128, 140, 160–161 (trích Toàn tập, t.7, tr. 50; t.15, tr. 611–612); Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 10 QUỐC TẾ TRONG SÁNG -->
+<section class="slide light s-map" id="s10" data-chapter="02 Chuẩn mực đạo đức" aria-label="Tinh thần quốc tế trong sáng">
+  <div class="bg" data-depth="5" style="--img:url(assets/img/f10-bando.jpg);--fb:repeating-linear-gradient(90deg,transparent 0 99px,rgba(140,106,60,.14) 99px 100px),repeating-linear-gradient(0deg,transparent 0 99px,rgba(140,106,60,.14) 99px 100px)"></div>
+  <svg class="ribbon" viewBox="0 0 1600 900" preserveAspectRatio="none" data-depth="14" aria-hidden="true">
+    <path class="ribbon__a" d="M-40 640 C 220 520, 360 760, 620 600 S 1000 360, 1180 470 S 1460 330, 1660 240"/>
+    <path class="ribbon__b" d="M-40 640 C 220 520, 360 760, 620 600 S 1000 360, 1180 470 S 1460 330, 1660 240"/>
+  </svg>
+  <div class="inner">
+    <div class="mapblock mapblock--tl rv" style="--d:0">
+      <h2 class="title">Tinh thần quốc tế trong sáng</h2>
+      <p>Gắn chủ nghĩa yêu nước chân chính với đoàn kết quốc tế.</p>
+      <p class="mapquote">“Làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai.”</p>
+    </div>
+    <div class="mapblock mapblock--br rv" style="--d:4">
+      <p>Tôn trọng độc lập, chủ quyền các dân tộc; hướng tới hòa bình, hữu nghị, hợp tác và tiến bộ xã hội.</p>
+    </div>
+    <p class="src">Giáo trình TTHCM (2021), Chương 2, tr. 70 &amp; Chương 5, tr. 186–194 (trích Toàn tập, t.5, tr. 256); Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 11 CHƯƠNG 03 -->
+<section class="slide dark s-chapter" id="s11" data-chapter="03 Nguyên tắc xây dựng" aria-label="Chương 03">
+  <div class="bg kb" data-depth="8" style="--img:url(assets/img/f11-chuong3.jpg);--fb:radial-gradient(ellipse at 32% 58%,#A8743A 0%,#45291A 42%,#110904 100%)"></div>
+  <div class="shade"></div>
+  <div class="inner chapter">
+    <span class="chapter__num rv zoom">03</span>
+    <h2 class="chapter__title rv" style="--d:2">Ba nguyên tắc<br>xây dựng đạo đức mới <span class="seal">RÈN</span></h2>
+    <span class="chapter__rule"></span>
+    <p class="chapter__lead rv" style="--d:4">Đạo đức chỉ có giá trị khi đi vào thực hành hằng ngày, gắn xây với chống và bền bỉ suốt đời.</p>
+  </div>
+  <div class="cloud cloud--ca" data-c="0"></div>
+  <div class="cloud cloud--cb" data-c="1"></div>
+  <svg class="petal petal--a" data-depth="40"><use href="#petal"/></svg>
+  <svg class="petal petal--b" data-depth="60"><use href="#petal"/></svg>
+</section>
+
+<!-- 12 BA NGUYÊN TẮC -->
+<section class="slide s-dusk" id="s12" data-chapter="03 Nguyên tắc xây dựng" aria-label="Ba nguyên tắc rèn luyện">
+  <div class="inner">
+    <h2 class="title title--c rv">Ba nguyên tắc rèn luyện</h2>
+    <div class="trio">
+      <article class="rv" style="--d:1">
+        <div class="frame frame--s" style="--img:url(assets/img/f12-hanh.jpg);--fb:linear-gradient(135deg,#B98B52,#6E4726)"><div class="clip"><i class="ph"></i></div><span class="seal seal--lg seal--edge">HÀNH</span></div>
+        <h3>Nói đi đôi với làm, nêu gương</h3>
+        <p>Lời nói thống nhất với việc làm; <em>“Đảng viên đi trước, làng nước theo sau”</em>.</p>
+        <p class="meta"><b>Ẩn dụ</b> Tấm gương sống có giá trị hơn hàng trăm bài diễn văn.</p>
+      </article>
+      <article class="rv" style="--d:2">
+        <div class="frame frame--s" style="--img:url(assets/img/f12-xay-chong.jpg);--fb:linear-gradient(135deg,#A9A05A,#5E5428)"><div class="clip"><i class="ph"></i></div><span class="seal seal--lg seal--edge">XÂY –<br>CHỐNG</span></div>
+        <h3>Xây đi đôi với chống</h3>
+        <p>Xây cái tốt, chống cái xấu bằng tự phê bình và phê bình <em>“như mỗi ngày phải rửa mặt”</em>.</p>
+        <p class="meta"><b>Ẩn dụ</b> <em>“Lúa”</em> phải chăm bón gian khổ, <em>“cỏ dại”</em> (chủ nghĩa cá nhân) không chăm cũng tự mọc.</p>
+      </article>
+      <article class="rv" style="--d:3">
+        <div class="frame frame--s" style="--img:url(assets/img/f12-ben-bi.jpg);--fb:linear-gradient(135deg,#9FB39A,#4F6247)"><div class="clip"><i class="ph"></i></div><span class="seal seal--lg seal--edge">BỀN<br>BỈ</span></div>
+        <h3>Tu dưỡng đạo đức suốt đời</h3>
+        <p>Rèn luyện tự giác, kiên trì không ngừng nghỉ trong thực tiễn.</p>
+        <p class="meta"><b>Ẩn dụ</b> <em>“Ngọc càng mài càng sáng, vàng càng luyện càng trong.”</em></p>
+      </article>
+    </div>
+    <p class="src">Giáo trình TTHCM (2021), tr. 108, 131, 138 (trích Toàn tập, t.5, tr. 279); VKSND TP. Đà Nẵng (2021); Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 13 VẬN DỤNG HIỆN NAY -->
+<section class="slide light" id="s13" data-chapter="04 Vận dụng hiện nay" aria-label="Vận dụng hiện nay">
+  <div class="side-img rv" style="--img:url(assets/img/f13-hien-dai.jpg)"><i class="ph"></i></div>
+  <div class="inner">
+    <p class="kicker rv">04&ensp;Vận dụng hiện nay</p>
+    <div class="year rv" style="--d:1"><b>2024</b><p>Quy định <strong>144-QĐ/TW</strong> (09/5/2024) của Bộ Chính trị: 5 điều, 19 tiêu chí cụ thể hóa chuẩn mực đạo đức cách mạng của cán bộ, đảng viên giai đoạn mới.</p></div>
+    <div class="grid4">
+      <article class="lcard rv" style="--d:2"><span class="seal">GIÁO<br>DỤC</span><div><h3>Đồng bộ hóa</h3><p>Giáo dục đạo đức gắn với pháp luật trong gia đình, nhà trường và xã hội.</p></div></article>
+      <article class="lcard rv" style="--d:3"><span class="seal">GƯƠNG</span><div><h3>Nêu gương người đứng đầu</h3><p>Cán bộ, đảng viên đi trước làm gương; đẩy mạnh học tập và làm theo Bác.</p></div></article>
+      <article class="lcard rv" style="--d:4"><span class="seal">CHỐNG</span><div><h3>Đấu tranh “giặc nội xâm”</h3><p>Chống tham nhũng, lãng phí, quan liêu, chủ nghĩa cá nhân, suy thoái và “tự diễn biến”, “tự chuyển hóa”.</p></div></article>
+      <article class="lcard rv" style="--d:5"><span class="seal">SỐ<br>HÓA</span><div><h3>Hội nhập &amp; văn minh số</h3><p>Giữ giá trị truyền thống, tiếp thu tinh hoa tiến bộ, ứng xử văn minh trên môi trường số.</p></div></article>
+    </div>
+    <p class="src">Giáo trình TTHCM (2021), tr. 121–122, 160–163; Quy định 144-QĐ/TW (Bộ Chính trị, 09/5/2024); Tài liệu Chủ đề 8.</p>
+  </div>
+</section>
+
+<!-- 14 SINH VIÊN -->
+<section class="slide light" id="s14" data-chapter="04 Vận dụng hiện nay" aria-label="Sinh viên vận dụng">
+  <div class="inner">
+    <h2 class="title title--c rv">Sinh viên vận dụng trong thời đại mới</h2>
+    <ol class="steps">
+      <li class="rv" style="--d:1"><b>01</b><span>Nhận thức đúng</span></li>
+      <li class="rv" style="--d:2"><b>02</b><span>Rèn luyện thực chất</span></li>
+      <li class="rv" style="--d:3"><b>03</b><span>Lan tỏa giá trị</span></li>
+    </ol>
+    <div class="duo duo--wide">
+      <article class="dcard rv" style="--d:4"><h3>Xây dựng <small>“vừa hồng, vừa chuyên”</small></h3><p>Trung thực trong học tập, nói đi đôi với làm, tiết kiệm, ứng xử văn minh trên mạng xã hội.</p></article>
+      <article class="dcard dcard--red rv" style="--d:5"><h3>Phòng chống <small>lực cản</small></h3><p>Chống chủ nghĩa cá nhân, lối sống thực dụng, bệnh hình thức và sự thờ ơ trước cái xấu.</p></article>
+    </div>
+    <p class="bar rv" style="--d:6">Tu dưỡng đạo đức hằng ngày là hành trang cốt lõi để sinh viên cống hiến cho đất nước.</p>
+    <p class="src">Giáo trình TTHCM (2021), Chương 1, tr. 28–31 &amp; Chương 4, tr. 141, 165.</p>
+  </div>
+</section>
+
+<!-- 15 KẾT -->
+<section class="slide dark s-end" id="s15" data-chapter="Lời kết" aria-label="Cảm ơn">
+  <div class="bg kb" data-depth="8" style="--img:url(assets/img/f15-ket.jpg);--fb:radial-gradient(ellipse at 50% 78%,#FFE7AE 0%,#E2A954 22%,#8A5228 52%,#2A170B 100%)"></div>
+  <div class="shade shade--soft"></div>
+  <div class="dust" data-n="28"></div>
+  <div class="pillar pillar--l" data-depth="22"></div>
+  <div class="pillar pillar--r" data-depth="22"></div>
+  <div class="inner end">
+    <h2 class="end__big rv zoom">Cảm ơn</h2>
+    <p class="end__sub rv" style="--d:2">Đã lắng nghe <span class="seal">ĐỨC</span></p>
+    <p class="end__line rv" style="--d:4">Tư tưởng đạo đức Hồ Chí Minh — ánh sáng soi đường xây dựng con người Việt Nam thời đại mới.</p>
+    <button class="end__refs rv" style="--d:5" id="refsBtn">Tài liệu tham khảo</button>
+  </div>
+  <div class="cloud cloud--ca" data-c="0"></div>
+  <div class="cloud cloud--cb" data-c="1"></div>
+  <svg class="petal petal--a" data-depth="40"><use href="#petal"/></svg>
+  <svg class="petal petal--b" data-depth="60"><use href="#petal"/></svg>
+</section>
+
+</main>
+
+<dialog data-lenis-prevent class="menu" id="menu" aria-label="Mục lục các khung">
+  <button class="menu__close" data-close aria-label="Đóng">&times;</button>
+  <h2>Hành trình 15 khung</h2>
+  <ol id="menuList"></ol>
+</dialog>
+
+<dialog data-lenis-prevent class="menu refs" id="refs" aria-label="Tài liệu tham khảo">
+  <button class="menu__close" data-close aria-label="Đóng">&times;</button>
+  <h2>Tài liệu tham khảo</h2>
+  <ol>
+    <li><b>Bộ Giáo dục và Đào tạo (2021)</b>, <i>Giáo trình Tư tưởng Hồ Chí Minh (Dành cho bậc đại học hệ không chuyên lý luận chính trị)</i>, NXB Chính trị quốc gia Sự thật, Hà Nội.</li>
+    <li><b>Hồ Chí Minh (2011)</b>, <i>Toàn tập</i>, NXB Chính trị quốc gia, Hà Nội (các tập 4, 5, 6, 7, 10, 12, 13, 15).</li>
+    <li><b>Bộ Chính trị (09/5/2024)</b>, <i>Quy định số 144-QĐ/TW về chuẩn mực đạo đức cách mạng của cán bộ, đảng viên trong giai đoạn mới</i> (xaydungchinhsach.chinhphu.vn).</li>
+    <li><b>Viện Kiểm sát nhân dân TP. Đà Nẵng (11/8/2021)</b>, <i>“Tư tưởng Hồ Chí Minh về đạo đức”</i> (vksdanang.gov.vn).</li>
+    <li><b>Tạp chí Cộng sản (14/9/2021)</b>, <i>“Bồi dưỡng đạo đức cách mạng cho đội ngũ đảng viên trong quân đội theo tư tưởng Hồ Chí Minh”</i> (tapchicongsan.org.vn); Trang TTĐT Hồ Chí Minh (hochiminh.vn).</li>
+    <li><b>Tài liệu tổng hợp Chủ đề 8</b>: Cổng TTĐT Bộ VHTTDL (2023), Ban Quản lý Lăng Chủ tịch Hồ Chí Minh, Cổng TTĐT tỉnh Hà Tĩnh.</li>
+  </ol>
+</dialog>
+
+<div class="rotate" aria-hidden="true">Xoay ngang điện thoại để xem trọn khung hình</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
