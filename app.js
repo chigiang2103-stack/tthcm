@@ -76,6 +76,31 @@ function split(el) {
   return $$('.w > span', el);
 }
 
+// ---------- Cây có gốc: cành và rễ sinh bằng đệ quy, mỗi đời một nét để vẽ dần từ gốc ra ngọn ----------
+function trongCay(svg) {
+  let r = 20;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const doi = { than: [], re: [] }, ngon = [];
+  const moc = (loai, x, y, goc, dai, day, n) => {
+    const x2 = x + Math.cos(goc) * dai, y2 = y + Math.sin(goc) * dai, cong = (rnd() - .5) * dai * .35;
+    (doi[loai][n] ??= { d: '', day }).d += `M${x.toFixed(1)} ${y.toFixed(1)}Q${((x + x2) / 2 + cong).toFixed(1)} ${((y + y2) / 2 + cong * .4).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    if (n >= 7) return ngon.push([x2, y2]);
+    const len = loai === 're' ? -1 : 1, nhanh = n < 1 ? 3 : 2;
+    for (let i = 0; i < nhanh; i++) {
+      let g = goc + (i / (nhanh - 1) - .5) * (n < 1 ? 1.5 : .95) + (rnd() - .5) * .35;
+      g += Math.cos(g) * -.05 * len; // cành ngóc lên, rễ cắm xuống
+      moc(loai, x2, y2, g, dai * (n < 1 ? .66 : .8) * (.85 + rnd() * .3), day * .66, n + 1);
+    }
+  };
+  moc('than', 370, 620, -Math.PI / 2, 165, 46, 0);
+  const caTan = ngon.splice(0);
+  for (const g of [.28, .8, 1.35, 1.85, 2.35, 2.86]) moc('re', 370, 612, g, 100, 20, 3);
+  const net = (d, lop, day) => `<path class="${lop}" d="${d}" stroke-width="${Math.max(1.4, day).toFixed(1)}"/>`;
+  svg.innerHTML = net('M-60 620H700', 'dat', 2) + doi.re.filter(Boolean).map(o => net(o.d, 're', o.day)).join('') + doi.than.map(o => net(o.d, 'than', o.day)).join('')
+    + (svg.dataset.cay === 'la' ? ['#8C2318', '#C99738', '#5E6B34'].map((mau, k) => `<path class="la" style="--mau:${mau}" d="${caTan.filter((_, i) => i % 3 === k).map(([x, y]) => `M${(x - 14).toFixed(1)} ${y.toFixed(1)}q14 -19 28 0q-14 19 -28 0z`).join('')}"/>`).join('') : '');
+}
+$$('[data-cay]').forEach(trongCay);
+
 // Nối tiếp từng phần tử bằng tween riêng. from() kèm stagger trong timeline chỉ đặt trạng thái đầu cho phần tử
 // đầu tiên, các phần tử sau sẽ hiện sẵn rồi mới bị kéo về (gây chớp), nên không dùng stagger ở đây.
 function seq(els, vars, each) {
@@ -157,6 +182,12 @@ if (!reduce) {
     .to(trai, { xPercent: -50.5 }, 0)
     .to(phai, { xPercent: 50.5 }, 0)
     .to('.bia__tiep', { autoAlpha: 0, duration: .05 }, 0);
+  // Màn mở, chạy một lần: trống hiện, vành lan ra, tên đề tài trồi lên. Chọn cả hai nửa nên chúng khớp nhau.
+  const mo1 = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .from('.mat', { scale: .6, autoAlpha: 0, duration: 1.5 }, 0)
+    .from('.vanh, .dan', { scale: .8, autoAlpha: 0, transformOrigin: '50% 37%', duration: 1.8 }, .35)
+    .from('.mon', { autoAlpha: 0, y: 20, duration: .8 }, .7);
+  $$('.bia h1').forEach(h => mo1.add(seq(split(h), { yPercent: 115, duration: .9, ease: 'power3.out' }, .06), .8));
 
   // ---------- Khung chuyển chương: bay xuyên mây, số vàng thu nét, đóng triện, kẻ chỉ vàng, cánh sen lướt qua ----------
   $$('.s-chapter').forEach(s => {
@@ -166,15 +197,13 @@ if (!reduce) {
       .fromTo($('.cloud--cb', s), { xPercent: 0, yPercent: 0, scale: 1.1, opacity: 1 }, { xPercent: 75, yPercent: 12, scale: 1.6, opacity: 0, duration: .38, ease: 'sine.in' }, 0)
       .fromTo($('.bg', s), { scale: 1.35 }, { scale: 1.02, duration: 1 }, 0)
       .from($('.chapter__num', s), { scale: 1.9, autoAlpha: 0, filter: 'blur(14px)', duration: .36, ease: 'power2.out' }, .08)
-      .add(seq(words, { yPercent: 115, duration: .2, ease: 'power3.out' }, .022), .26)
+      .add(seq(words, { yPercent: 115, duration: .2, ease: 'power3.out' }, Math.min(.022, .13 / words.length)), .26) // xong trước điểm dừng .62
       .from($('.chapter__title .seal', s), { scale: 2.8, rotation: -30, autoAlpha: 0, duration: .08, ease: 'back.out(2)' }, .5)
       .fromTo($('.chapter__rule', s), { scaleX: 0 }, { scaleX: 1, duration: .14, ease: 'power2.out' }, .5)
       .from($('.chapter__lead', s), { autoAlpha: 0, y: 30, duration: .12 }, .5)
-      .to($('.chapter__num', s), { scale: 1.08, opacity: .6, duration: .38 }, .62)
-      .fromTo($('.petal--a', s), { x: vw(.75), y: vh(-.35), rotation: 110 }, { x: 0, y: 0, rotation: 38, duration: .55, ease: 'power2.out' }, .05)
-      .fromTo($('.petal--b', s), { x: vw(.6), y: vh(-.5), rotation: -90 }, { x: 0, y: 0, rotation: -32, duration: .5, ease: 'power2.out' }, .1)
-      .to($('.petal--a', s), { x: vw(-.25), y: vh(.15), rotation: 70, duration: .38 }, .62)
-      .to($('.petal--b', s), { x: vw(.15), y: vh(.2), rotation: -60, duration: .38 }, .62);
+      .to($('.chapter__num', s), { scale: 1.06, transformOrigin: 'left bottom', duration: .38 }, .62)
+      .fromTo($('.petal--a', s), { x: vw(.75), y: vh(-.35), rotation: 110 }, { x: vw(-.4), y: vh(.3), rotation: 38, duration: .54, ease: 'none' }, .05)
+      .fromTo($('.petal--b', s), { x: vw(.6), y: vh(-.5), rotation: -90 }, { x: vw(.1), y: vh(.75), rotation: -32, duration: .5, ease: 'none' }, .1);
   });
 
   // ---------- Mục lục: dải mây trôi chậm trên toàn cảnh nhà sàn ----------
@@ -229,11 +258,11 @@ function reveal(s) {
   });
 
   // Ảnh "tráng" dần: từ sáng chói, nhòe về rõ nét
-  $$('.frame .ph, .tall .ph, .side-img .ph, .pcard__anh .ph', s).forEach((p, k) =>
+  $$('.anh .ph', s).forEach((p, k) =>
     tl.fromTo(p, { '--dev': 1 }, { '--dev': 0, duration: 1.8, ease: 'power2.out' }, .2 + k * .16));
 
   // Đóng triện: ấn đỏ dập xuống sau khi thẻ đã vào chỗ
-  const seals = $$('.seal', s).filter(x => !x.closest('.end__sub'));
+  const seals = $$('.seal', s).filter(x => !x.matches('.seal--dau'));
   if (seals.length) tl.add(seq(seals, { scale: 2.3, autoAlpha: 0, rotation: -22, duration: .5, ease: 'back.out(2.4)' }, .08), '-=.7');
 
   const str = $('.string path', s);
@@ -256,19 +285,36 @@ function reveal(s) {
   const year = $('.year b', s);
   if (year) { const o = { v: 1969 }; tl.to(o, { v: 2024, duration: 1.6, ease: 'power2.out', onUpdate: () => (year.textContent = Math.round(o.v)) }, .2); }
 
-  if (s.id === 'thieu')
-    tl.fromTo($('.petal--a', s), { x: vw(.5), rotation: 110 }, { x: 0, rotation: 38, duration: 2.4, ease: 'power3.out' }, 0)
-      .fromTo($('.petal--b', s), { x: vw(.4), rotation: -90 }, { x: 0, rotation: -32, duration: 2.4, ease: 'power3.out' }, .2);
+  // Cây: rễ cắm xuống trước, thân cành vươn lên sau, cuối cùng ra lá
+  const cay = $('[data-cay]', s);
+  if (cay) {
+    const ve = (q, luc) => $$(q, cay).forEach((p, k) => {
+      const L = 190;
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L, autoAlpha: 0 }, { strokeDashoffset: 0, autoAlpha: 1, duration: .55, ease: 'power1.inOut' }, luc + k * .26);
+    });
+    ve('.re', .1); ve('.than', .9);
+    $$('.la', cay).forEach((p, k) => tl.from(p, { autoAlpha: 0, scale: .96, transformOrigin: '50% 100%', duration: 1.1 }, 2.7 + k * .25));
+  }
+
+  // "Người đầu ngược xuống đất" lật lại thành người đứng vững
+  if (s.id === 'lat') tl.fromTo('.nua2--moi .nguoi g', { rotation: 180 }, { rotation: 0, duration: 1.7, ease: 'back.out(1.3)' }, .9);
+
+  // Phần tốt nảy nở, phần xấu lùi dần
+  if (s.id === 'xaychong') tl.from('.xc__toi', { scaleX: 1.9, duration: 2.4, ease: 'power3.inOut' }, .2);
+
+  if (s.id === 'nguyennhan') tl.from('.truc', { scaleY: 0, duration: 1.5, ease: 'power2.inOut' }, .2);
+
+  // Dấu án dập xuống làm rung cả tờ
+  if (s.id === 'tranduchau')
+    tl.from('.seal--dau', { scale: 3.4, autoAlpha: 0, rotation: 14, duration: .42, ease: 'power4.in' }, 1.5)
+      .fromTo('.vuan__an', { x: 0 }, { keyframes: { x: [0, -9, 7, -4, 0] }, duration: .4, ease: 'none' }, 1.92);
 
   if (s.id === 'camon') {
     tl.fromTo($('.cloud--ca', s), { opacity: 1, xPercent: 0, scale: 1.1 }, { opacity: 0, xPercent: -70, scale: 1.5, duration: 2.4, ease: 'power2.inOut' }, 0)
       .fromTo($('.cloud--cb', s), { opacity: 1, xPercent: 0, scale: 1.1 }, { opacity: 0, xPercent: 70, scale: 1.5, duration: 2.4, ease: 'power2.inOut' }, 0)
       .from('.pillar--l', { xPercent: -140, duration: 1.8, ease: 'power3.inOut' }, .2)
       .from('.pillar--r', { xPercent: 140, duration: 1.8, ease: 'power3.inOut' }, .2)
-      .from('.end__sub .seal', { scale: 2.6, rotation: -30, autoAlpha: 0, duration: .5, ease: 'back.out(2)' }, 1.1)
-      .fromTo($('.bg', s), { scale: 1.25 }, { scale: 1, duration: 3, ease: 'power2.out' }, 0)
-      .fromTo($('.petal--a', s), { x: vw(.5), rotation: 90 }, { x: 0, rotation: 38, duration: 2.2, ease: 'power3.out' }, .3)
-      .fromTo($('.petal--b', s), { x: vw(.5), rotation: 90 }, { x: 0, rotation: -32, duration: 2.2, ease: 'power3.out' }, .5);
+      .fromTo($('.bg', s), { scale: 1.25 }, { scale: 1, duration: 3, ease: 'power2.out' }, 0);
   }
 
   // Mục lục nằm dưới bìa nên đợi bìa hé ra mới diễn
@@ -285,8 +331,13 @@ function cuonToi(y) {
   lenis.scrollTo(y, { immediate: reduce, onComplete: () => (dich = null), duration: Math.min(3.4, 1 + dist * .55), easing: t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
 }
 const den = n => { dich = Math.max(0, Math.min(ten.length - 1, n)); cuonToi(diem()[dich]); };
-// Đang ở trang cuối mà bấm tiếp thì phát phim
-const buoc = d => { const n = (dich ?? trangTai(lenis.targetScroll)) + d; n < ten.length ? den(n) : phat(); };
+// Ở trang phim, lần bấm tiếp đầu tiên phát phim; ở trang poster, mỗi lần bấm phóng to một phần rồi quay về toàn poster
+const buoc = d => {
+  const n = dich ?? trangTai(lenis.targetScroll);
+  if (ten[n] === 'video' && d > 0 && !video.currentTime) return phat();
+  if (ten[n] === 'poster' && phan + d >= 0) return soi((phan + d) % (VUNG.length + 1));
+  den(n + d);
+};
 ['wheel', 'touchstart'].forEach(e => addEventListener(e, () => (dich = null), { passive: true }));
 
 // Viền phải: tên phần, số trang, thanh tiến trình
@@ -304,10 +355,11 @@ function capNhat() {
     s.nen.forEach(t => (gan ? t.play() : t.pause()));
   });
   if (ten[n] !== 'video') video.pause();
+  if (ten[n] !== 'poster' && phan) soi(0);
   taiAnh(i + 2);
   gsap.fromTo(name, { autoAlpha: 0, y: 10 }, { autoAlpha: .8, y: 0, duration: .5 });
   name.textContent = slides[i].dataset.chapter;
-  $('#counter').innerHTML = pad(n + 1) + '<br>' + ten.length;
+  $('#counter').innerHTML = `<b>${n + 1}</b>/${ten.length}`;
   history.replaceState(null, '', '#trang-' + ten[n]);
   $$('#menuList button').forEach((b, k) => b.toggleAttribute('aria-current', k === n));
   veGhi();
@@ -317,6 +369,9 @@ function taiAnh(i) {
   if (slides[i]) $$('[style*="--img"]', slides[i]).forEach(el => { const im = new Image(); im.src = el.style.getPropertyValue('--img').match(/url\((.*?)\)/)[1].replace(/["']/g, ''); im.decode().catch(() => {}); });
 }
 lenis.on('scroll', capNhat);
+
+// Số trang của từng phần trong mục lục
+$$('.toc button').forEach(b => ($('small', b).textContent = 'Trang ' + (ten.indexOf(b.dataset.den) + 1)));
 
 // ---------- Hộp thoại ----------
 $('#menuList').innerHTML = nhan.map((t, n) => {
@@ -333,21 +388,34 @@ function moGhi() {
   ghi = open('', 'ghichu', 'width=760,height=820');
   if (!ghi) return;
   ghi.document.title = 'Ghi chú người nói';
-  ghi.document.body.innerHTML = '<style>body{font:20px/1.6 Georgia,serif;margin:0;padding:28px 34px;background:#fff;color:#1d1a18}h1{font-size:28px;margin:0 0 14px;color:#8c2318}p{margin:0 0 14px}footer{border-top:1px solid #cfcac5;padding-top:12px;font-size:17px}</style><h1></h1><main></main><footer></footer>';
+  ghi.document.body.innerHTML = '<style>body{font:20px/1.6 Georgia,serif;margin:0;padding:28px 34px;background:#fff;color:#1d1a18}h1{font-size:28px;margin:0 0 14px;color:#8c2318}p{margin:0 0 14px}.cd{color:#8a6212;font:600 16px/1.5 system-ui,sans-serif}footer{border-top:1px solid #cfcac5;padding-top:12px;font-size:17px}</style><h1></h1><main></main><footer></footer>';
   ghi.onkeydown = phim; veGhi();
 }
 function veGhi() {
   if (!ghi || ghi.closed) return;
   ghi.document.querySelector('h1').textContent = `${nay + 1}. ${nhan[nay]}`;
-  ghi.document.querySelector('main').innerHTML = (GHI[ten[nay]] || '').trim().split(/\n+/).map(p => `<p>${p}</p>`).join('');
+  ghi.document.querySelector('main').innerHTML = (GHI[ten[nay]] || '').trim().split(/\n+/).map(p => `<p${p[0] === '[' ? ' class="cd"' : ''}>${p}</p>`).join('');
   ghi.document.querySelector('footer').textContent = nhan[nay + 1] ? 'Tiếp theo: ' + nhan[nay + 1] : 'Hết bài';
   ghi.scrollTo(0, 0);
 }
 
-// ---------- Phim ở trang cuối ----------
+// ---------- Phim ----------
 const video = $('#video video');
 const phat = () => video.play().catch(() => {});
 ['play', 'pause', 'ended'].forEach(e => video.addEventListener(e, () => video.closest('.slide').classList.toggle('dang-phat', !video.paused)));
+
+// ---------- Poster: phóng to từng phần (x, y, rộng, cao tính theo điểm ảnh của poster) ----------
+const VUNG = [[60, 490, 790, 560], [830, 490, 700, 560], [60, 1070, 1470, 560], [60, 1650, 1080, 560]];
+let phan = 0;
+function soi(n) {
+  phan = n;
+  const hinh = $('.poster'), anh = $('img', hinh), { clientWidth: W, clientHeight: H } = hinh.parentElement;
+  $('#poster').classList.toggle('dang-soi', n > 0);
+  if (!n) return (anh.style.transform = '');
+  const [x, y, w, h] = VUNG[n - 1], k = Math.min(W / w, H / h) * .96;
+  anh.style.transform = `translate(${W / 2 - (x + w / 2) * k - hinh.offsetLeft}px, ${H / 2 - (y + h / 2) * k - hinh.offsetTop}px) scale(${k * 1587 / hinh.offsetWidth})`;
+}
+addEventListener('resize', () => soi(phan));
 
 // ---------- Bấm và phím ----------
 document.addEventListener('click', e => {
@@ -360,12 +428,13 @@ document.addEventListener('click', e => {
   if (b.dataset.mo) mo(b.dataset.mo);
   if (b.dataset.buoc) buoc(+b.dataset.buoc);
   if ('phat' in b.dataset) { b.blur(); phat(); }
+  if (b.dataset.soi) { b.blur(); soi(+b.dataset.soi); }
 });
 const toanMan = () => (document.fullscreenElement ? document.exitFullscreen() : goc.requestFullscreen());
 function phim(e) {
   if (e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]')) return;
   if (e.target.closest?.('button, a') && (e.key === 'Enter' || e.key === ' ')) return;
-  const toi = () => buoc(1), lui = () => buoc(-1), dung = () => (video.paused ? toi() : video.pause());
+  const toi = () => buoc(1), lui = () => buoc(-1), dung = () => (ten[nay] !== 'video' || video.ended ? toi() : video.paused ? phat() : video.pause());
   const f = { ArrowRight: toi, ArrowDown: toi, PageDown: toi, ' ': dung, Enter: toi, ArrowLeft: lui, ArrowUp: lui, PageUp: lui,
     Home: () => den(0), End: () => den(ten.length - 1), m: () => mo('menu'), n: moGhi, f: toanMan }[e.key.length > 1 ? e.key : e.key.toLowerCase()];
   if (f) { e.preventDefault(); f(); }
@@ -385,7 +454,7 @@ if (!reduce) {
 
   // Khung ảnh và thẻ nghiêng 3D theo con trỏ, có vệt sáng lướt
   if (matchMedia('(hover: hover)').matches) {
-    $$('.frame, .tall, .pcard, .dcard, .lcard, .scroll, .banner__cloth').forEach(el => {
+    $$('.scroll, .lathu, .nehru, .banner__cloth').forEach(el => {
       const g = document.createElement('span');
       g.className = 'glare';
       el.append(g);

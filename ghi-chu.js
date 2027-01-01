@@ -1,108 +1,110 @@
 // Lời thuyết trình theo từng trang (phím N). Tên khóa trùng id của trang trong index.html.
+// Dòng bắt đầu bằng [ là chỉ dẫn cho người nói, không đọc thành tiếng.
 const GHI = {
-bia: `Chào thầy cô và các bạn. Nhóm trình bày Chủ đề 8: Tư tưởng Hồ Chí Minh về đạo đức.`,
-mucluc: `Bài gồm bốn phần: vai trò của đạo đức, bốn chuẩn mực, ba nguyên tắc xây dựng đạo đức mới, và phần vận dụng hiện nay.
-Bấm vào tên phần để nhảy thẳng tới phần đó.`,
-mo1: `Từ rất sớm, Hồ Chí Minh đã nêu rõ đạo đức là nguồn nuôi dưỡng và phát triển con người.
-Người nhiều lần khẳng định đạo đức là gốc, là nền tảng, là sức mạnh, là tiêu chuẩn hàng đầu của người cách mạng, quan trọng như gốc của cây, như nguồn của sông suối.`,
-re: `Tư tưởng Hồ Chí Minh về đạo đức hình thành từ ba nguồn.
-Truyền thống dân tộc: tinh thần yêu nước, nhân ái.
-Tinh hoa nhân loại: chọn lọc Nho, Phật, Lão.
-Chủ nghĩa Mác – Lênin: thế giới quan khoa học.`,
-cay: `Trong tác phẩm Sửa đổi lối làm việc viết năm 1947, Người viết: “Cũng như sông thì có nguồn mới có nước, không có nguồn thì sông cạn. Cây phải có gốc, không có gốc thì cây héo. Người cách mạng phải có đạo đức, không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân”.
-Làm cách mạng để cải tạo xã hội cũ thành xã hội mới là sự nghiệp vẻ vang nhưng nặng nề, phức tạp, lâu dài, gian khổ. Vì vậy, “Sức có mạnh mới gánh được nặng và đi được xa. Người cách mạng phải có đạo đức cách mạng làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang”.`,
-cot: `Đạo đức trở thành nhân tố quyết định sự thành bại của mọi công việc. Trong bài Người cán bộ cách mạng năm 1955, Hồ Chí Minh khẳng định: “Mọi việc thành hay là bại, chủ chốt là do cán bộ có thấm nhuần đạo đức cách mạng, hay là không”.
-Người quan niệm: “Việc nước lấy Đoàn thể làm cốt cán. Việc Đoàn thể lấy cán bộ làm cốt cán. Cán bộ lấy đạo đức làm cốt cán”. Muốn được dân tin, dân phục, cán bộ cần nhớ rằng: “Quần chúng chỉ quý mến những người có tư cách, đạo đức”.
-Đạo đức cách mạng còn là chỗ dựa giúp con người vững vàng trước mọi thử thách: có đạo đức thì “khi gặp khó khăn, gian khổ, thất bại, cũng không sợ sệt, rụt rè, lùi bước…, khi gặp thuận lợi và thành công vẫn giữ vững tinh thần gian khổ, chất phác, khiêm tốn”.`,
-ductai: `Đức và tài, “hồng” và “chuyên”, phẩm chất và năng lực phải thống nhất làm một. Nếu đạo đức là tiêu chuẩn cho mục đích hành động thì tài là phương tiện thực hiện mục đích đó; thiếu tài thì làm việc gì cũng khó, nhưng thiếu đạo đức thì vô dụng, thậm chí có hại.
-Hồ Chí Minh khuyên: “Dạy cũng như học phải biết chú trọng cả tài lẫn đức. Đức là đạo đức cách mạng. Đó là cái gốc, rất quan trọng. Nếu không có đạo đức cách mạng thì có tài cũng vô dụng”.
-Trong Di chúc, Người yêu cầu Đảng chăm lo giáo dục đạo đức cách mạng cho đoàn viên, thanh niên, đào tạo họ thành những người thừa kế vừa “hồng” vừa “chuyên”.
-Đạo đức còn là thước đo lòng cao thượng: “Tuy năng lực và công việc của mỗi người khác nhau, người làm việc to, người làm việc nhỏ; nhưng ai giữ được đạo đức đều là người cao thượng”. Với học sinh, sinh viên, Người quan tâm giáo dục toàn diện “Đức, Trí, Thể, Mỹ”, trong đó đức là gốc, là trước hết.
-Tiểu kết: đạo đức là gốc, là nền tảng tinh thần của xã hội và của người cách mạng; tài năng phải gắn chặt và đặt vững trên nền tảng đạo đức.`,
-mo2: `Sang phần hai: bốn chuẩn mực đạo đức cách mạng.`,
-bonchuan: `Quan điểm của Hồ Chí Minh về những chuẩn mực đạo đức cách mạng gồm bốn nội dung: Trung với nước, hiếu với dân; Cần, kiệm, liêm, chính, chí công vô tư; Thương yêu con người, sống có tình nghĩa; Tinh thần quốc tế trong sáng.`,
-lat: `Trung với nước, hiếu với dân là phẩm chất đạo đức bao trùm, quan trọng nhất và chi phối các phẩm chất khác. Kế thừa khái niệm truyền thống “Trung với vua, hiếu với cha mẹ”, Hồ Chí Minh mở rộng nội hàm thành cuộc cách mạng trong đạo đức:
-“Đạo đức cũ như người đầu ngược xuống đất chân chống lên trời. Đạo đức mới như người hai chân đứng vững được dưới đất, đầu ngẩng lên trời”.
-Đầu năm 1946, Người khẳng định:
-“Đạo đức, ngày trước thì chỉ trung với vua, hiếu với cha mẹ. Ngày nay, thời đại mới, đạo đức cũng phải mới. Phải trung với nước. Phải hiếu với toàn dân, với đồng bào”.
-Tư tưởng này vừa kế thừa truyền thống dựng nước, giữ nước, vừa đảo lộn quan niệm cũ về nước và dân khi xác định:`,
-trunghieu: `Tư tưởng này vừa kế thừa truyền thống dựng nước, giữ nước, vừa đảo lộn quan niệm cũ về nước và dân khi xác định:
-“Bao nhiêu lợi ích đều vì dân. Bao nhiêu quyền hạn đều của dân... Nói tóm lại, quyền hành và lực lượng đều ở nơi dân”; Đảng và Chính phủ là “đầy tớ nhân dân”, không phải “quan nhân dân để đè đầu cỡi cổ nhân dân”.
-Trong Thư gửi thanh niên (1965), Người viết:
-“Phải luôn luôn nâng cao chí khí cách mạng “trung với nước, hiếu với dân, nhiệm vụ nào cũng hoàn thành, khó khăn nào cũng vượt qua, kẻ thù nào cũng đánh thắng””.
-Hai mặt luôn gắn liền với nhau:
-Trung với nước: Yêu nước, tuyệt đối trung thành với Tổ quốc, suốt đời phấn đấu cho Đảng và cách mạng, hướng tới “dân giàu, nước mạnh”.
-Hiếu với dân: Thương dân, tin dân, thân dân, học hỏi và lấy trí tuệ ở dân, kính trọng dân, lấy dân làm gốc; “hết lòng hết sức phục vụ nhân dân. Phải yêu kính nhân dân. Phải thật sự tôn trọng quyền làm chủ của nhân dân. Tuyệt đối không được lên mặt “quan cách mạng” ra lệnh ra oai”.`,
-thu: `Thư gửi họ Nguyễn Sinh (1950): Khi anh cả Nguyễn Sinh Khiêm qua đời, Chủ tịch Hồ Chí Minh viết thư bày tỏ sự day dứt vì “việc nước nặng nhiều” nên không thể ở bên chăm lo lúc ốm đau hay tang lễ, xin bà con lượng thứ cho người con đặt việc nước lên trước tình nhà.`,
-tuduc: `Cần, kiệm, liêm, chính, chí công vô tư là nội dung cốt lõi của đạo đức cách mạng, gắn liền với hoạt động hằng ngày nên được Hồ Chí Minh đề cập nhiều nhất, thường xuyên nhất, từ Đường cách mệnh đến Di chúc. Người chỉ rõ:
-“Bọn phong kiến ngày xưa nêu ra cần, kiệm, liêm, chính, nhưng không bao giờ làm mà lại bắt nhân dân phải tuân theo để phụng sự quyền lợi cho chúng. Ngày nay ta đề ra cần, kiệm, liêm, chính cho cán bộ thực hiện làm gương cho nhân dân theo để lợi cho nước cho dân”.
-Cần: Siêng năng, chăm chỉ, có kế hoạch, sáng tạo, năng suất cao, tự lực cánh sinh, không lười biếng. “Cần tức là siêng năng, chăm chỉ, cố gắng dẻo dai... Muốn cho chữ Cần có nhiều kết quả hơn, thì phải có kế hoạch cho mọi công việc”; “Lao động là nghĩa vụ thiêng liêng, là nguồn sống, nguồn hạnh phúc của chúng ta”.
-Kiệm: Tiết kiệm sức lao động, thì giờ, tiền của của dân, của nước và bản thân; không phô trương, không xa xỉ, không hoang phí. “Kiệm là thế nào? Là tiết kiệm, không xa xỉ, không hoang phí, không bừa bãi. CẦN với KIỆM phải đi đôi với nhau, như hai chân của con người”. Người nhấn mạnh: “Tiết kiệm không phải là bủn xỉn. Khi không nên tiêu xài thì một đồng xu cũng không nên tiêu. Khi có việc đáng làm, việc ích lợi cho đồng bào, cho Tổ quốc, thì dù bao nhiêu công, tốn bao nhiêu của, cũng vui lòng. Như thế mới đúng là kiệm. Việc đáng tiêu mà không tiêu, là bủn xỉn, chứ không phải là kiệm. Tiết kiệm phải kiên quyết không xa xỉ”. Yêu cầu “Cần kiệm xây dựng nước nhà”.
-Liêm: Trong sạch, không tham lam, quang minh chính đại, gắn chặt với cần và kiệm (“Chữ LIÊM phải đi đối với chữ KIỆM. Cũng như chữ KIỆM phải đi với chữ CẦN. Có KIỆM mới LIÊM được”). “Liêm là không tham địa vị. Không tham tiền tài. Không tham sung sướng. Không ham người tâng bốc mình. Vì vậy mà quang minh chính đại, không bao giờ hủ hóa. Chỉ có một thứ ham là ham học, ham làm, ham tiến bộ”.
-Chính: Thẳng thắn, đúng đắn (“Chính nghĩa là không tà, nghĩa là thẳng thắn, đúng đắn. Điều gì không đúng đắn, thẳng thắn, tức là tà”). Thể hiện qua 3 mối quan hệ: “ĐỐI VỚI MÌNH - Chớ tự kiêu, tự đại...”; “ĐỐI VỚI NGƯỜI... Chớ nịnh hót người trên. Chớ xem khinh người dưới. Thái độ phải chân thành, khiêm tốn... Phải thực hành chữ Bác - Ái...”; “ĐỐI VỚI VIỆC... Phải để công việc nước lên trên, trước việc tư, việc nhà... việc thiện thì dù nhỏ mấy cũng làm. Việc ác thì dù nhỏ mấy cũng tránh”.
-Chí công vô tư: Vì lợi ích chung, công bằng, đặt lợi ích của Đảng, nhân dân, dân tộc lên trên hết, chống chủ nghĩa cá nhân (“lo trước thiên hạ, vui sau thiên hạ”). Người nói: “Đem lòng chí công vô tư mà đối với người, đối với việc”; “khi làm bất cứ việc gì cũng đừng nghĩ đến mình trước... khi hưởng thụ thì mình nên đi sau”.`,
-thieu: `Đây là bốn đức tính cơ bản giống như bốn mùa của trời, bốn phương của đất: “Thiếu một đức, thì không thành người”, đồng thời là nền tảng của đời sống mới và các phong trào thi đua yêu nước.
-Hồ Chí Minh khẳng định: “Một dân tộc biết cần, kiệm, biết liêm, là một dân tộc giàu về vật chất, mạnh về tinh thần, là một dân tộc văn minh tiến bộ”.`,
-thuong: `Kế thừa truyền thống nhân nghĩa của dân tộc, kết hợp với chủ nghĩa nhân đạo cộng sản, tiếp thu tinh thần nhân văn của nhân loại, Hồ Chí Minh đã xác định tình thương yêu con người là một trong những phẩm chất đạo đức cao đẹp nhất.
-Theo Hồ Chí Minh, người cách mạng là người giàu tình cảm, có tình cảm cách mạng mới đi làm cách mạng. Vì yêu thương nhân dân, yêu thương con người mà Hồ Chí Minh sẵn sàng chấp nhận mọi gian khổ, hy sinh để đem lại độc lập cho dân tộc, tự do, hạnh phúc cho con người. Tình yêu thương con người là tình cảm nhân ái sâu sắc, rộng lớn, trước hết dành cho những người nghèo khổ, những người bị mất quyền, những người bị áp bức, bị bóc lột không phân biệt màu da, dân tộc. Người cho rằng, nếu không có tình yêu thương như vậy thì không thể nói đến cách mạng, càng không thể nói đến chủ nghĩa xã hội và chủ nghĩa cộng sản.
-Lý tưởng và mục tiêu: Tình thương người, yêu đồng loại, yêu đồng bào, yêu đất nước mình là tư tưởng lớn, là mục tiêu phấn đấu của Hồ Chí Minh, được thể hiện ở sự ham muốn tột bậc của Người là “làm sao cho nước ta được hoàn toàn độc lập, dân ta được hoàn toàn tự do, đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành”. Đây là yếu tố cốt lõi đầu tiên tạo nên nền tảng tư tưởng đạo đức Hồ Chí Minh. Đó cũng là lý tưởng chính trị, lý tưởng đạo đức và là lý tưởng nhân văn của Người.
-Lập trường và biểu hiện: Tình thương yêu con người, theo Hồ Chí Minh, phải được xây dựng trên lập trường của giai cấp công nhân, thể hiện trong các mối quan hệ hằng ngày với bạn bè, đồng chí, anh em, phải được thể hiện ở hành động cụ thể thiết thực. Nó đòi hỏi mỗi người phải chặt chẽ và nghiêm khắc với mình; rộng rãi, độ lượng và giàu lòng vị tha đối với người khác; phải có thái độ tôn trọng những quyền của con người, tạo điều kiện cho con người phát huy tài năng; nâng con người lên, kể cả những người nhất thời lầm lạc. Bằng hành động và ứng xử của mình, Hồ Chí Minh truyền lại cho chúng ta một đạo lý làm người là phải biết yêu thương và sống với nhau có tình có nghĩa.
-Theo Hồ Chí Minh, “Hiểu chủ nghĩa Mác - Lênin là phải sống với nhau có tình có nghĩa. Nếu thuộc bao nhiêu sách mà sống không có tình có nghĩa thì sao gọi là hiểu chủ nghĩa Mác - Lênin được”. Trong Di chúc, Người viết:
-“Phải có tình đồng chí thương yêu lẫn nhau”`,
-quocte: `Tinh thần quốc tế trong sáng là một trong những phẩm chất quan trọng nhất của đạo đức cộng sản chủ nghĩa, bắt nguồn từ bản chất giai cấp công nhân và vượt ra khỏi giới hạn quốc gia - dân tộc. Hồ Chí Minh là biểu tượng kết hợp nhuần nhuyễn chủ nghĩa yêu nước chân chính với chủ nghĩa quốc tế vô sản.
-Tôn trọng, hiểu biết, thương yêu, đoàn kết với giai cấp vô sản toàn thế giới, các dân tộc bị áp bức, tất cả các dân tộc và người tiến bộ; chống chia rẽ, hằn thù, bất bình đẳng, phân biệt chủng tộc, chủ nghĩa dân tộc hẹp hòi, sôvanh, biệt lập và bành trướng bá quyền.
-Đề cao độc lập, tự chủ, tự lực, tự cường đi cùng tăng cường đoàn kết, hợp tác quốc tế và ủng hộ, giúp đỡ các cuộc đấu tranh vì hòa bình, độc lập dân tộc, dân chủ, tiến bộ xã hội.
-“Quan sơn muôn dặm một nhà,
-Bốn phương vô sản đều là anh em!”.
-Xây đắp đoàn kết hữu nghị giữa nhân dân Việt Nam và thế giới; tạo kiểu quan hệ quốc tế mới - đối thoại thay cho đối đầu - vì văn hóa hòa bình, hữu nghị và hợp tác phát triển.
-Câu chuyện thực tế: Cuộc phỏng vấn cuối cùng với nhà báo Cuba Marta Rojas (7/1969): Dù đang lâm bệnh và không tiếp khách, khi biết nữ nhà báo Cuba Marta Rojas tìm gặp, Chủ tịch Hồ Chí Minh vẫn nhận lời trò chuyện thân tình. Chi tiết này được báo chí (hochiminh.vn trích Báo Granma) nhắc đến như một lát cắt sinh động cho sự gắn bó, tôn trọng và nghĩa tình quốc tế vượt qua khoảng cách địa lý.`,
-mo3: `Quan điểm của Hồ Chí Minh về những nguyên tắc xây dựng đạo đức cách mạng gồm ba nguyên tắc: nói đi đôi với làm, nêu gương về đạo đức; xây đi đôi với chống; tu dưỡng đạo đức suốt đời.`,
-noilam: `Nói đi đôi với làm là nguyên tắc quan trọng bậc nhất trong xây dựng nền đạo đức mới. Thể hiện sự thống nhất giữa lý luận và thực tiễn “Nói thì phải làm”, “đảng viên đi trước, làng nước theo sau”. Đối lập hoàn toàn với thói đạo đức giả và bệnh quan liêu, coi thường quần chúng.
-Bác khẳng định: “Một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền”.
-Nêu gương là nét đẹp truyền thống phương Đông. Đòi hỏi cán bộ, đảng viên phải làm gương về cả 3 mặt: tinh thần, vật chất và văn hóa, để vừa giáo dục quần chúng, vừa tự giáo dục mình.
-Nhân rộng điển hình: chú trọng phát hiện, lấy gương “người tốt, việc tốt” trong đời thường để hằng ngày giáo dục lẫn nhau. Biến chuẩn mực đạo đức thành hành vi đạo đức tự nhiên của mỗi người và toàn xã hội.`,
-xaychong: `“Xây”: bồi dưỡng các giá trị, chuẩn mực đạo đức mới. “Chống”: đấu tranh loại bỏ các hành vi vô đạo đức, suy thoái đạo đức. Hai mặt này gắn bó chặt chẽ: muốn xây phải chống, chống nhằm mục đích xây và lấy xây làm chính.
-Khơi dậy ý thức tự giác, tự trau dồi ở mỗi người để làm cho phần tốt nảy nở và phần xấu mất dần đi. Như Bác quan niệm: “Mỗi con người đều có thiện và ác ở trong lòng. Ta phải biết làm cho phần tốt ở trong mỗi con người nảy nở như hoa mùa Xuân và phần xấu bị mất dần đi…”.
-Giáo dục phù hợp với từng giai đoạn, lứa tuổi, ngành nghề và môi trường. Bồi dưỡng đạo đức đồng bộ từ gia đình, nhà trường đến xã hội; kết hợp giữa vận động phong trào quần chúng với tăng cường tính nghiêm minh của pháp luật.
-Trọng tâm đấu tranh là kiên quyết quét sạch chủ nghĩa cá nhân và chống quan liêu, tham ô, lãng phí. Tuy nhiên, Bác cũng lưu ý: “Đấu tranh chống chủ nghĩa cá nhân không phải là ‘giày xéo lên lợi ích cá nhân’”.`,
-tranduchau: `Ví dụ: chống tham ô, lãng phí gắn với xây dựng cần, kiệm, liêm, chính.
-Vụ án Trần Dụ Châu (năm 1950): một cán bộ cấp cao trong quân đội phạm tội tham ô, lãng phí tài sản công.
-Dù Trần Dụ Châu có công trước đó và có đơn xin giảm án, Bác Hồ vẫn kiên quyết giữ nguyên bản án tử hình để răn đe. Qua việc “chống” cái xấu một cách nghiêm minh, Bác muốn “xây” dựng kỷ luật quân đội và củng cố niềm tin của nhân dân.`,
-ngoc: `Tu dưỡng đạo đức được ví như một cuộc cách mạng trường kỳ, gian khổ, đòi hỏi mỗi người phải tự giác cải tạo bản thân, kiên trì, thường xuyên và liên tục. Đạo đức không phải là thứ “nhất thành bất biến” mà phải rèn luyện bền bỉ mới phát triển.
-“Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong”.
-Phương pháp là thông qua hành động thực tiễn, công việc và các mối quan hệ hằng ngày; phải nhìn thẳng vào mình, không tự lừa dối để phát huy cái tốt và khắc phục cái xấu. Bác chỉ rõ: “Muốn cải tạo thế giới và cải tạo xã hội thì trước hết phải tự cải tạo bản thân chúng ta”.
-Năm 1942–1943, dù bị giam cầm khắc nghiệt trong nhà tù Tưởng Giới Thạch, Bác vẫn giữ tinh thần lạc quan, rèn luyện ý chí qua việc làm thơ (Nhật ký trong tù). Hay trong những năm tháng cuối đời, dù sức khỏe yếu, Bác vẫn kiên trì tập thể dục đều đặn và tự học ngoại ngữ, đọc báo mỗi ngày.
-Tuổi trẻ cần chú trọng tu dưỡng; nếu lơ là, dù trước đó có công vẫn có thể thoái hóa, biến chất khi sa vào chủ nghĩa cá nhân.
-Ảnh: trang cuối tập thơ Nhật ký trong tù, ghi 29-8-1942 và 10-9-1943.`,
-mo4: `Việc vận dụng tư tưởng Hồ Chí Minh về đạo đức trong xây dựng đạo đức con người Việt Nam hiện nay tập trung vào 4 nội dung trọng tâm dưới đây:`,
-boicanh: `Trong nước: Kinh tế thị trường định hướng xã hội chủ nghĩa và công nghiệp hóa, hiện đại hóa thúc đẩy sự năng động, nhưng đòi hỏi tăng trưởng kinh tế phải đi liền với tiến bộ, công bằng xã hội và sự lành mạnh về đạo đức, tinh thần.
-Quốc tế và công nghệ: Toàn cầu hóa, hội nhập quốc tế và Cách mạng công nghiệp lần thứ tư mở rộng cơ hội tiếp thu tri thức, đồng thời kéo theo xung đột giá trị và lối sống thực dụng. Mạng xã hội và công nghệ số phát triển nhanh cũng làm gia tăng thông tin sai lệch, thiếu kiểm chứng.
-Yêu cầu đặt ra: Do đạo đức là nền tảng tinh thần điều chỉnh cách ứng xử và nuôi dưỡng nhân cách, việc vận dụng tư tưởng đạo đức Hồ Chí Minh là yêu cầu cấp bách, lâu dài, phải bám sát điều kiện lịch sử - cụ thể và phát triển sáng tạo.
-Ví dụ thực tế: Trí tuệ nhân tạo tạo sinh (Generative AI) và mạng xã hội làm nảy sinh nhiều vấn đề mới (bản quyền, quyền riêng tư, gian lận học thuật, kiểm chứng thông tin), đòi hỏi cụ thể hóa các chuẩn mực thành "đạo đức số".`,
-thuctrang: `Giữ gìn giá trị đạo đức truyền thống: Lòng yêu nước và tinh thần "thương yêu con người, sống có tình nghĩa" tiếp tục được đại bộ phận nhân dân phát huy.
-Hình thành phẩm chất mới và hội nhập tích cực: Năng động, sáng tạo, tự lực tự cường, khát vọng làm giàu chính đáng; thể hiện sự thân thiện, hợp tác và sẻ chia trong giao lưu, cứu trợ nhân đạo quốc tế.
-Sức lan tỏa từ thực tiễn: Phong trào học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh lan tỏa lối sống tiết kiệm, trách nhiệm và gương người tốt, việc tốt.
-Ví dụ thực tế: Chuẩn mực "thương yêu con người, sống có tình nghĩa" thể hiện rõ trong đại dịch COVID-19 ("ATM gạo", bếp ăn 0 đồng), đợt cứu trợ đồng bào miền Bắc chịu thiệt hại do bão số 3 (Yagi) tháng 9/2024 và các hoạt động cứu trợ nhân đạo quốc tế khi nước bạn gặp thiên tai.`,
-hanche: `Trong cán bộ, đảng viên: Một bộ phận suy thoái đạo đức, lối sống, sa vào chủ nghĩa cá nhân, lợi ích nhóm và "giặc nội xâm" (tham ô, lãng phí, quan liêu), làm giảm niềm tin của nhân dân.
-Trong xã hội và hội nhập: Gia tăng lối sống thực dụng, tâm lý vô cảm, bạo lực (học đường, gia đình), vi phạm đạo lý và pháp luật (hàng giả, lừa đảo). Trên mạng xã hội và trong giao lưu quốc tế vẫn còn lừa đảo trực tuyến, tin giả, bạo lực ngôn từ và tiếp thu thiếu chọn lọc lối sống ngoại lai.
-Trong sinh viên: Đa số yêu nước, năng động, ham học; song một bộ phận nhỏ phai nhạt lý tưởng, chạy theo bằng cấp và thiếu trung thực trong học tập. Gần đây phát sinh tình trạng đạo văn tinh vi, lạm dụng AI làm hộ bài và dễ bị tác động bởi thông tin xấu độc.
-Ví dụ thực tế: Kết luận số 21-KL/TW (25/10/2021) chỉ rõ một bộ phận cán bộ, đảng viên (kể cả lãnh đạo, quản lý) thiếu gương mẫu, suy thoái tư tưởng chính trị, đạo đức, lối sống và vướng vào tham nhũng, tiêu cực.`,
-nguyennhan: `Khách quan: Mặt trái của kinh tế thị trường, tác động tiêu cực từ toàn cầu hóa và sự bùng nổ thông tin đa chiều thiếu kiểm chứng.
-Chủ quan: Giáo dục đạo đức ở một số nơi còn hình thức; phối hợp gia đình - nhà trường - xã hội chưa chặt chẽ; xử lý sai phạm đôi lúc chưa đủ răn đe; một bộ phận cá nhân thiếu ý thức tự tu dưỡng.`,
-giaiphap: `Đảng và Nhà nước (nói đi đôi với làm, nêu gương): Cụ thể hóa chuẩn mực đạo đức phù hợp giai đoạn mới, đề cao trách nhiệm nêu gương của cán bộ, nhất là người đứng đầu. Tăng cường tính nghiêm minh của pháp luật đi đôi với đẩy mạnh giáo dục đạo đức cách mạng; kiên quyết chống tham nhũng, lãng phí, tiêu cực.
-Giáo dục, truyền thông và xã hội (xây đi đôi với chống): Xây dựng giá trị đạo đức tốt đẹp đi đôi với đấu tranh, phê phán cái xấu, cái ác và quan điểm sai trái. Đổi mới giáo dục đạo đức gắn với thực tiễn, kết nối gia đình - nhà trường - xã hội. Nhân rộng gương tốt theo phương châm "lấy cái đẹp, dẹp cái xấu"; xây dựng văn hóa ứng xử văn minh trên mạng và trong hội nhập quốc tế.
-Mỗi cá nhân (tu dưỡng đạo đức suốt đời): Tự giác rèn luyện bền bỉ, thường xuyên tự kiểm điểm, tự phê bình, tự sửa chữa khuyết điểm "như mỗi ngày phải rửa mặt"; loại bỏ chủ nghĩa cá nhân, hài hòa lợi ích bản thân với cộng đồng.`,
-vankien: `Ví dụ thực tế: Bộ Chính trị ban hành Chỉ thị số 05-CT/TW (15/5/2016), Kết luận số 01-KL/TW (18/5/2021) và Quy định số 144-QĐ/TW (09/5/2024) gồm 5 nhóm chuẩn mực đạo đức cách mạng (yêu nước - tôn trọng nhân dân; bản lĩnh - đổi mới - hội nhập; cần, kiệm, liêm, chính, chí công vô tư; đoàn kết - kỷ cương - tình thương - trách nhiệm; gương mẫu - khiêm tốn - tu dưỡng suốt đời). Trước đó, Nghị quyết số 33-NQ/TW (09/6/2014) nhấn mạnh khắc phục suy thoái đạo đức, lối sống, hướng con người đến chân - thiện - mỹ.`,
-qd144: `Quy định số 144-QĐ/TW (09/5/2024) gồm 5 nhóm chuẩn mực đạo đức cách mạng: yêu nước - tôn trọng nhân dân; bản lĩnh - đổi mới - hội nhập; cần, kiệm, liêm, chính, chí công vô tư; đoàn kết - kỷ cương - tình thương - trách nhiệm; gương mẫu - khiêm tốn - tu dưỡng suốt đời.`,
-sinhvien: `Xác định đúng vai trò đạo đức: Coi đạo đức song hành với chuyên môn, rèn luyện vừa "hồng" vừa "chuyên" ("có tài mà không có đức là hỏng").
-Trung với nước, hiếu với dân: Giữ vững bản lĩnh chính trị, chủ động đấu tranh phê phán quan điểm sai trái; chấp hành pháp luật, nội quy và học tập phục vụ cộng đồng.
-Cần, kiệm, liêm, chính, chí công vô tư: Tự học có kế hoạch; tiết kiệm thời gian, công sức, chi phí; thẳng thắn, công bằng, đặt lợi ích tập thể lên trên khi làm việc nhóm. Giữ liêm chính học thuật: không gian lận, không đạo văn, trung thực số liệu và dùng AI minh bạch.
-Thương yêu con người, sống có tình nghĩa: Hiếu thảo, tôn trọng thầy cô, hòa đồng giúp đỡ bạn bè và tích cực tham gia hoạt động tình nguyện.
-Có tinh thần quốc tế trong sáng: Tiếp thu có chọn lọc tinh hoa khoa học - kỹ thuật và văn hóa tiến bộ thế giới; trau dồi ngoại ngữ, tôn trọng đa dạng văn hóa và giữ gìn bản sắc dân tộc.`,
-hcmus: `Ví dụ thực tế: Sinh viên Trường ĐH Khoa học Tự nhiên - ĐHQG-HCM (HCMUS) vận dụng qua việc trung thực số liệu thí nghiệm, không sao chép mã nguồn hay lạm dụng AI; phấn đấu theo phong trào "Sinh viên 5 tốt"; tham gia "Mùa hè xanh", "Xuân tình nguyện", "Tiếp sức mùa thi".`,
-cayxanh: `Tiểu kết: theo Hồ Chí Minh, đạo đức là gốc, là nền tảng tinh thần của xã hội và của người cách mạng; tài năng phải gắn chặt và đặt vững trên nền tảng đạo đức.
-Đạo đức còn là thước đo lòng cao thượng của con người: “Tuy năng lực và công việc của mỗi người khác nhau, người làm việc to, người làm việc nhỏ; nhưng ai giữ được đạo đức đều là người cao thượng”. Với học sinh, sinh viên, Người quan tâm giáo dục toàn diện “Đức, Trí, Thể, Mỹ”, trong đó đức là gốc, là trước hết; học để làm việc, làm người, làm cán bộ.`,
-camon: `Cảm ơn thầy cô và các bạn đã lắng nghe. Mời thầy cô và các bạn xem một đoạn phim ngắn tóm tắt bài, sau đó là phần hỏi đáp.`,
-video: `Phim dài gần 4 phút, có lời đọc và phụ đề. Nhớ bật loa trước.
-Bấm → hoặc Space để phát, bấm Space lần nữa để tạm dừng. Lùi trang thì phim tự dừng.`,
+bia: `[Người mở đầu, gợi ý: Nguyễn Trí Dũng]
+Em chào cô, chào các bạn. Hôm nay nhóm em trình bày Chủ đề 8: Tư tưởng Hồ Chí Minh về đạo đức.`,
+mucluc: `Bài của nhóm em có bốn phần. Phần một là vai trò của đạo đức. Phần hai là những chuẩn mực đạo đức cách mạng. Phần ba là những nguyên tắc để xây dựng đạo đức đó. Phần bốn là sự vận dụng trong thời đại hiện nay, trong đó có liên hệ với chính sinh viên chúng ta.`,
+phancong: `Đây là bảng phân công của nhóm: bốn bạn soạn nội dung, một bạn tổng hợp và làm slide, sáu bạn thuyết trình, một bạn làm poster. Mọi người đều đã hoàn thành phần chuẩn bị của mình.`,
+re: `[Nguyễn Trí Dũng]
+Trước khi vào phần một, em xin điểm nhanh: tư tưởng này bắt nguồn từ đâu?
+Có ba nguồn. Thứ nhất là truyền thống dân tộc, với tinh thần yêu nước và lòng nhân ái. Thứ hai là tinh hoa nhân loại, được Bác tiếp thu có chọn lọc. Thứ ba là chủ nghĩa Mác – Lênin, đem lại thế giới quan khoa học.
+Trên slide là cuốn Đường Kách mệnh, in năm 1927.`,
+mo1: `Vào phần một. Theo Hồ Chí Minh, đạo đức là gốc, là nền tảng tinh thần của xã hội và của người cách mạng.
+Phần này có ba ý: đạo đức là gốc; đạo đức quyết định thành bại; và đạo đức là thước đo lòng cao thượng, gắn liền với tài.`,
+cay: `Vì sao lại gọi đạo đức là gốc? Năm 1947, trong tác phẩm Sửa đổi lối làm việc, Bác dùng hai hình ảnh rất dễ hiểu: sông phải có nguồn, cây phải có gốc.
+Cây không có gốc thì héo. Người cách mạng cũng vậy: “không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân”.
+Nghĩa là tài giỏi thôi chưa đủ. Mất gốc thì tài năng cũng không đứng vững.`,
+cot: `Làm cách mạng là việc nặng nề và lâu dài. Bác nói: “Sức có mạnh mới gánh được nặng và đi được xa”. Sức mạnh ấy chính là đạo đức.
+Trên slide, cô và các bạn có thể thấy ba câu nối nhau: việc nước dựa vào Đoàn thể, Đoàn thể dựa vào cán bộ, còn cán bộ dựa vào đạo đức. Đi đến cùng, đạo đức là chỗ dựa của tất cả.
+Vì vậy năm 1955, Bác khẳng định: mọi việc thành hay bại, chủ chốt là do cán bộ có thấm nhuần đạo đức cách mạng hay không.`,
+ductai: `Vậy có đức rồi thì có cần tài không? Câu trả lời là cần cả hai. Thiếu tài thì làm việc gì cũng khó. Nhưng thiếu đức thì vô dụng, thậm chí có hại. Cho nên đức là gốc, và tài phải đặt trên cái gốc ấy.
+Đạo đức còn là thước đo lòng cao thượng. Việc to hay việc nhỏ không quan trọng, ai giữ được đạo đức đều là người cao thượng.
+Đó là vai trò của đạo đức. Còn đạo đức cách mạng gồm những gì, em mời bạn Phú Bình trình bày tiếp.`,
+mo2: `[Nguyễn Phú Bình]
+Cảm ơn bạn Trí Dũng. Em xin tiếp tục với phần hai: những chuẩn mực đạo đức cách mạng.`,
+bonchuan: `Có bốn chuẩn mực. Một là trung với nước, hiếu với dân, đây là phẩm chất bao trùm và quan trọng nhất. Hai là cần, kiệm, liêm, chính, chí công vô tư. Ba là thương yêu con người, sống có tình nghĩa. Bốn là tinh thần quốc tế trong sáng.
+Em trình bày hai chuẩn mực đầu, bạn Tuấn An sẽ trình bày hai chuẩn mực sau.`,
+lat: `Trung và hiếu vốn là hai chữ rất cũ. Ngày xưa, trung là trung với vua, hiếu là hiếu với cha mẹ.
+Bác giữ lại hai chữ ấy nhưng mở rộng nghĩa của nó: trung với nước, hiếu với dân. Bác ví đạo đức cũ như người đầu ngược xuống đất, chân chống lên trời. Đạo đức mới như người hai chân đứng vững dưới đất, đầu ngẩng lên trời.
+Vậy trung với nước, hiếu với dân cụ thể là gì?`,
+trunghieu: `Trung với nước là yêu nước, tuyệt đối trung thành với Tổ quốc, suốt đời phấn đấu cho Đảng và cách mạng. Trong Thư gửi thanh niên năm 1965, Bác căn dặn: “trung với nước, hiếu với dân, nhiệm vụ nào cũng hoàn thành, khó khăn nào cũng vượt qua, kẻ thù nào cũng đánh thắng”.
+Hiếu với dân là thương dân, tin dân, học hỏi dân và lấy dân làm gốc. Bao nhiêu lợi ích đều vì dân, bao nhiêu quyền hạn đều của dân. Đảng và Chính phủ là đầy tớ của nhân dân.
+Hai mặt này luôn đi cùng nhau.`,
+thu: `Em xin kể một câu chuyện. Năm 1950, anh cả của Bác là ông Nguyễn Sinh Khiêm qua đời. Vì “việc nước nặng nhiều”, Bác không thể ở bên chăm lo lúc anh ốm đau, cũng không thể có mặt khi lo tang lễ.
+Bác viết thư cho họ Nguyễn Sinh, xin bà con lượng thứ cho người con đã đặt việc nước lên trước tình nhà.
+Lá thư cho thấy Bác không hề quên tình nhà. Nhưng khi phải chọn, Bác đặt việc nước lên trước.`,
+tuduc: `Chuẩn mực thứ hai gắn với việc làm hằng ngày, nên Bác nhắc đến nhiều nhất.
+Cần là siêng năng, nhưng phải có kế hoạch. Kiệm là tiết kiệm sức lao động, thì giờ, tiền của. Bác dặn thêm: tiết kiệm không phải là bủn xỉn. Liêm là trong sạch, không tham địa vị, tiền tài, sung sướng; chỉ nên ham học, ham làm, ham tiến bộ. Chính là thẳng thắn, đúng đắn với mình, với người, với việc.
+Bốn đức này liên quan chặt với nhau: cần và kiệm như hai chân của con người, và có kiệm thì mới liêm được.
+Từ đó đi đến chí công vô tư, tức là luôn đặt lợi ích chung lên trên.
+Phong kiến ngày xưa cũng nêu cần, kiệm, liêm, chính, nhưng không làm mà chỉ bắt dân phải theo. Với Bác, cán bộ phải thực hiện trước để làm gương cho dân.`,
+thieu: `Bác ví bốn đức cần, kiệm, liêm, chính với bốn mùa của trời, bốn phương của đất. Trời không thể thiếu một mùa, đất không thể thiếu một phương, và con người thì “thiếu một đức, thì không thành người”.
+Mở rộng ra, một dân tộc biết cần, kiệm, biết liêm là một dân tộc văn minh tiến bộ.
+Em vừa trình bày hai chuẩn mực đầu. Mời bạn Tuấn An tiếp tục.`,
+thuong: `[Nguyễn Tuấn An]
+Cảm ơn bạn Phú Bình. Chuẩn mực thứ ba là thương yêu con người, sống có tình nghĩa.
+Lý tưởng của Bác nằm trong câu nói mà chắc ai cũng từng nghe: nước được độc lập, dân được tự do, đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành. Đó là ham muốn tột bậc của Người. Tình thương ấy trước hết dành cho người nghèo khổ, người bị áp bức, không phân biệt màu da hay dân tộc.
+Nhưng thương yêu không chỉ là cảm xúc. Nó phải đứng trên lập trường của giai cấp công nhân và thể hiện bằng hành động cụ thể: nghiêm khắc với mình, độ lượng với người khác, và nâng con người lên, kể cả những người nhất thời lầm lạc.
+Bác nói rất thẳng: thuộc bao nhiêu sách mà sống không có tình có nghĩa thì không thể gọi là hiểu chủ nghĩa Mác – Lênin.`,
+quocte: `Tình thương ấy không dừng ở biên giới nước mình, và đó là chuẩn mực thứ tư: tinh thần quốc tế trong sáng.
+Bác viết: “Quan sơn muôn dặm một nhà, bốn phương vô sản đều là anh em”. Yêu nước chân chính phải đi cùng đoàn kết quốc tế. Chúng ta tự lực, tự cường, đồng thời chống chia rẽ, chống phân biệt chủng tộc và chủ nghĩa dân tộc hẹp hòi.
+Trong ảnh là Bác với Thủ tướng Ấn Độ Nehru.
+Còn câu chuyện em muốn kể là vào tháng 7 năm 1969. Khi ấy Bác đang bệnh và không tiếp khách. Nhưng biết nữ nhà báo Cuba Marta Rojas muốn gặp, Bác vẫn nhận lời trò chuyện thân tình. Đó là cuộc phỏng vấn cuối cùng của Người.
+Chúng ta đã đi hết bốn chuẩn mực. Còn rèn luyện theo nguyên tắc nào, em mời bạn Hoàng Trí Dũng.`,
+mo3: `[Trần Hoàng Trí Dũng]
+Cảm ơn bạn Tuấn An. Biết chuẩn mực rồi thì phải biết cách rèn. Phần ba có ba nguyên tắc: nói đi đôi với làm, nêu gương về đạo đức; xây đi đôi với chống; và tu dưỡng đạo đức suốt đời.`,
+noilam: `Nguyên tắc đầu tiên cũng là nguyên tắc quan trọng bậc nhất: nói thì phải làm. Nó đối lập hoàn toàn với thói đạo đức giả và bệnh quan liêu.
+Đi cùng với đó là nêu gương. “Đảng viên đi trước, làng nước theo sau”. Bác nói một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền.
+Gương tốt không cần ở đâu xa. Bác chú trọng những “người tốt, việc tốt” trong đời thường, để mọi người học lẫn nhau mỗi ngày.`,
+xaychong: `Nguyên tắc thứ hai là xây đi đôi với chống. Xây là bồi dưỡng những giá trị đạo đức mới. Chống là loại bỏ những hành vi suy thoái đạo đức. Hai việc gắn chặt với nhau, nhưng lấy xây làm chính.
+Cách làm là khơi dậy ý thức tự giác. Theo Bác, trong mỗi con người đều có thiện và ác. Ta phải làm cho phần tốt nảy nở như hoa mùa xuân và phần xấu mất dần đi.
+Trọng tâm phải chống là chủ nghĩa cá nhân, cùng với quan liêu, tham ô, lãng phí. Nhưng Bác cũng lưu ý: chống chủ nghĩa cá nhân không phải là giày xéo lên lợi ích cá nhân.`,
+tranduchau: `Ví dụ rõ nhất là vụ án Trần Dụ Châu năm 1950. Đây là một cán bộ cấp cao trong quân đội, phạm tội tham ô, lãng phí tài sản công.
+Người này từng có công và có đơn xin giảm án. Nhưng Bác vẫn giữ nguyên bản án tử hình để răn đe.
+Chống ở đây cũng là để xây: xây kỷ luật quân đội và củng cố niềm tin của nhân dân.`,
+ngoc: `Nguyên tắc thứ ba là tu dưỡng đạo đức suốt đời. Đạo đức không có sẵn, cũng không phải đạt được một lần là xong. Bác ví như ngọc càng mài càng sáng, vàng càng luyện càng trong.
+Cách rèn là rèn ngay trong công việc hằng ngày, nhìn thẳng vào mình và không tự lừa dối mình. Muốn cải tạo xã hội thì trước hết phải cải tạo bản thân.
+Chính Bác là tấm gương. Trong nhà tù Tưởng Giới Thạch, Bác vẫn làm thơ để rèn ý chí; bên trái là trang cuối của tập Nhật ký trong tù. Những năm cuối đời, dù sức khỏe yếu, Bác vẫn tập thể dục, tự học ngoại ngữ và đọc báo mỗi ngày.
+Còn hôm nay chúng ta vận dụng ra sao, em mời bạn Viết Huy.`,
+mo4: `[Phạm Viết Huy]
+Cảm ơn bạn Hoàng Trí Dũng. Phần bốn là sự vận dụng trong xây dựng đạo đức con người Việt Nam trong thời đại hiện nay. Phần này đi từ bối cảnh, thực trạng, đến giải pháp và liên hệ với sinh viên.`,
+boicanh: `Trước hết là bối cảnh. Trong nước, chúng ta phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, đồng thời đẩy mạnh công nghiệp hóa, hiện đại hóa. Nhờ vậy con người năng động hơn. Nhưng tăng trưởng phải đi liền với tiến bộ, công bằng xã hội và sự lành mạnh về đạo đức.
+Ra thế giới, toàn cầu hóa và cách mạng công nghiệp lần thứ tư mở ra rất nhiều tri thức, đồng thời kéo theo xung đột giá trị và lối sống thực dụng. Mạng xã hội còn làm tin sai lệch lan nhanh.
+Gần với chúng ta nhất là AI tạo sinh, với chuyện bản quyền, quyền riêng tư, gian lận học thuật. Vì vậy các chuẩn mực cần được cụ thể hóa thành “đạo đức số”.`,
+thuctrang: `Về thực trạng, em nói mặt tích cực trước. Lòng yêu nước và tình nghĩa vẫn được đại bộ phận nhân dân phát huy.
+Trong ảnh là phố xá Thái Nguyên chìm trong lũ sau bão Yagi, tháng 9 năm 2024. Chính trong những ngày như vậy, tình nghĩa thể hiện rõ qua các đợt cứu trợ đồng bào miền Bắc. Trước đó, trong đại dịch COVID-19, chúng ta có “ATM gạo” và những bếp ăn 0 đồng.
+Con người Việt Nam hôm nay cũng năng động, sáng tạo và có khát vọng làm giàu chính đáng. Phong trào học tập và làm theo Bác tiếp tục lan tỏa những gương người tốt, việc tốt.`,
+hanche: `Bên cạnh đó vẫn còn mặt hạn chế. Trong cán bộ, đảng viên, một bộ phận suy thoái, sa vào chủ nghĩa cá nhân, lợi ích nhóm, tham ô, lãng phí, làm giảm niềm tin của nhân dân.
+Trong xã hội còn lối sống thực dụng, vô cảm, bạo lực, lừa đảo trực tuyến và tin giả.
+Còn trong sinh viên, đa số vẫn yêu nước và ham học. Nhưng một bộ phận nhỏ chạy theo bằng cấp, đạo văn, lạm dụng AI để làm hộ bài.`,
+nguyennhan: `Nguyên nhân đến từ hai phía. Khách quan là mặt trái của kinh tế thị trường, của toàn cầu hóa, và sự bùng nổ thông tin thiếu kiểm chứng.
+Chủ quan là giáo dục đạo đức có nơi còn hình thức; gia đình, nhà trường và xã hội phối hợp chưa chặt; xử lý sai phạm đôi lúc chưa đủ răn đe; và một bộ phận chưa tự giác rèn luyện.
+Hoàn cảnh thì khó thay đổi ngay, nhưng phần chủ quan thì chúng ta sửa được. Sửa như thế nào, em mời bạn Kim Ngân.`,
+giaiphap: `[Nguyễn Đặng Kim Ngân]
+Cảm ơn bạn Viết Huy. Giải pháp bám đúng ba nguyên tắc ở phần ba.
+Với Đảng và Nhà nước, đó là nói đi đôi với làm: người đứng đầu phải nêu gương, pháp luật phải nghiêm minh, kiên quyết chống tham nhũng, lãng phí.
+Với giáo dục, truyền thông và xã hội, đó là xây đi đôi với chống: kết nối gia đình, nhà trường, xã hội, và “lấy cái đẹp, dẹp cái xấu”.
+Với mỗi cá nhân, đó là tu dưỡng suốt đời: tự phê bình, tự sửa chữa, đều đặn như mỗi ngày phải rửa mặt.`,
+vankien: `Những giải pháp này đã được thể hiện trong nhiều văn kiện của Đảng. Nghị quyết 33 năm 2014 hướng con người đến chân, thiện, mỹ. Chỉ thị 05 năm 2016 và Kết luận 01 năm 2021 đẩy mạnh việc học tập và làm theo Bác. Kết luận 21 năm 2021 yêu cầu xử lý nghiêm cán bộ, đảng viên suy thoái.
+Mới nhất trên slide là Quy định 144 năm 2024.`,
+qd144: `Quy định 144 nêu năm nhóm chuẩn mực đạo đức cách mạng của cán bộ, đảng viên. Cô và các bạn có thể thấy ngay những điều quen thuộc: nhóm ba là cần, kiệm, liêm, chính, chí công vô tư; nhóm năm có tu dưỡng suốt đời.
+Tức là tư tưởng của Bác vẫn đang được cụ thể hóa cho giai đoạn hôm nay.`,
+sinhvien: `Vậy sinh viên chúng ta làm được gì? Em xin nêu năm việc.
+Một, rèn cả đức lẫn chuyên môn, vừa “hồng” vừa “chuyên”. Hai, giữ bản lĩnh chính trị, chấp hành pháp luật, học để phục vụ cộng đồng. Ba, tự học có kế hoạch, công bằng khi làm nhóm, không gian lận, không đạo văn và dùng AI minh bạch.
+Bốn, hiếu thảo, tôn trọng thầy cô, giúp đỡ bạn bè, tham gia tình nguyện. Năm, trau dồi ngoại ngữ, học cái hay của thế giới nhưng vẫn giữ bản sắc dân tộc.`,
+hcmus: `Ngay ở trường mình, những điều đó rất cụ thể. Trong phòng thí nghiệm là trung thực với số liệu. Khi viết mã là không sao chép, không lạm dụng AI. Ngoài giảng đường là Mùa hè xanh, Xuân tình nguyện, Tiếp sức mùa thi.
+Năm 2026, toàn Đại học Quốc gia Thành phố Hồ Chí Minh có 721 sinh viên được tuyên dương danh hiệu “Sinh viên 5 tốt”.`,
+cayxanh: `Em xin tổng kết bằng chính hình ảnh cái cây ở đầu bài. Đạo đức là gốc, tài năng phải đặt trên gốc ấy. Gốc đó thể hiện qua bốn chuẩn mực. Muốn có bốn chuẩn mực thì phải rèn theo ba nguyên tắc.
+Còn vận dụng thì bắt đầu từ việc gần nhất: trung thực trong từng bài làm của mình.
+Trong Di chúc, Bác dặn đào tạo thanh niên thành những người thừa kế vừa “hồng” vừa “chuyên”. Đó cũng là điều nhóm em muốn nhắn gửi.`,
+camon: `[Người kết, gợi ý: Nguyễn Đặng Kim Ngân]
+Nhóm em cảm ơn cô và các bạn đã lắng nghe. Mời cô và các bạn xem một đoạn phim ngắn tóm tắt bài. Sau đó nhóm em sẽ củng cố lại bằng poster, rồi đến phần hỏi đáp.`,
+video: `[Bật loa trước. Bấm → hoặc Space để phát phim, dài gần 4 phút. Space: tạm dừng hoặc phát tiếp. Bấm → lần nữa: sang poster.]`,
+poster: `[Bấm → để phóng to lần lượt từng phần 1, 2, 3, 4; bấm thêm lần nữa để về toàn poster.]
+Đây là poster của nhóm, gom cả bài vào một trang.
+Phần một: đạo đức là gốc và quyết định thành bại.
+Phần hai: bốn chuẩn mực, từ trung với nước, hiếu với dân đến tinh thần quốc tế trong sáng.
+Phần ba: ba nguyên tắc rèn luyện.
+Phần bốn: vận dụng hôm nay, trong đó có sinh viên chúng ta.
+Nhóm em xin dừng ở đây. Mời cô và các bạn đặt câu hỏi ạ.`,
 };
